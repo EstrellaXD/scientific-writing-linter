@@ -1,0 +1,659 @@
+# Rules that hold for scientific prose in general. Each rule and limit names its source.
+# A profile (nature.toml) or the project configuration (swlint.toml) adds to this table or replaces an entry of the same name.
+
+[markdown]
+stop_headings = ["References", "Bibliography"]
+
+[structure.body_lists]
+value = false
+source = "research articles: the abstract and the main text are prose"
+
+[structure.discussion_subheadings]
+value = true
+source = ""
+
+[structure.methods_tables]
+value = true
+source = ""
+
+[structure.methods_headings]
+value = []
+source = ""
+
+[reference]
+source = "8 papers in Nature Methods, Nature Biotechnology, Nature Communications and Nature, measured with the calibrate command, 2026-12-07"
+
+[reference.part.abstract]
+name = "abstracts"
+median = [16, 28]
+over_40 = [0.0, 0.14]
+
+[reference.part.introduction]
+name = "Introductions"
+median = [18, 29]
+over_40 = [0.0, 0.13]
+
+[reference.part.results]
+name = "Results"
+median = [18, 23]
+over_40 = [0.01, 0.06]
+
+[reference.part.discussion]
+name = "Discussions"
+median = [14, 28]
+over_40 = [0.0, 0.13]
+
+[reference.part.methods]
+name = "Methods"
+median = [19, 22]
+over_40 = [0.03, 0.14]
+
+[legend]
+known_abbreviations = ["MS", "LC", "MB", "GB", "TB", "DNA", "RNA", "CPU", "RAM", "ATP", "II", "III", "MS1", "MS2"]
+
+[vocabulary]
+accepted = []
+
+[llm_vocabulary]
+accepted = []
+
+[limit.sentence_words]
+value = 40
+source = "95th percentile of the Results sentences of 6 published Articles: 33 to 41 words"
+
+[limit.sentence_words_max]
+value = 54
+source = "longest Results sentence of 6 published Articles: 44 to 54 words"
+
+[limit.methods_sentence_words]
+value = 45
+source = "95th percentile of the Methods sentences of 7 published papers: 38 to 57 words, median 43"
+
+[limit.methods_sentence_words_max]
+value = 95
+source = "longest Methods sentence of 7 published papers: 75 to 140 words, median 95"
+
+[limit.paragraph_words]
+value = 300
+source = "95th percentile of the Results paragraphs of 6 published Articles: 234 to 506 words, median 294"
+
+[limit.paragraph_numbers]
+value = 12
+source = "the paragraph with the most numbers has 7 to 31 in 6 published Results, median 11"
+
+[limit.sentence_clause_marks]
+value = 5
+source = "no sentence with 5 clause joints in the Introduction, Results or Discussion of 8 published papers; Springer Nature, six ways to improve your writing: divide a sentence with three or more ideas"
+
+[limit.hedges_per_sentence]
+value = 1
+source = "Duke Scientific Writing Resource, lesson 3: a single hedge should satisfy your urge to cushion your claims"
+
+[limit.repeated_openers]
+value = 4
+source = "longest run in 6 published Results: 3"
+
+[limit.legend_sentence_words]
+value = 40
+source = "95th percentile of the legend sentences of 8 published papers: 25 to 54 words, median 38.5"
+
+[limit.legend_sentence_words_max]
+value = 71
+source = "longest legend sentence of 8 published papers: 30 to 71 words, median 50"
+
+[limit.rare_word_share]
+value = 0.01
+source = "a word that fewer than 1% of the dictionary papers use gives a note"
+
+[limit.transition_opener_share]
+value = 0.07
+source = "sentences that start with a transition adverb in the Results of 6 published Articles: 1% to 7%, median 5% (Discussions of 8 papers: 3% to 13%); Wikipedia, Signs of AI writing, lists these openers"
+
+[limit.llm_excess_ratio]
+value = 3.0
+source = "Kobak et al., Sci. Adv. 2025: 62 of their 434 style words reached 3 times the expected frequency in 2024"
+
+[limit.llm_excess_ratio_note]
+value = 2.0
+source = "188 of the 434 style words of Kobak et al. are at 2 times the expected frequency or above"
+
+[limit.llm_excess_field_share]
+value = 0.05
+source = "a word between the two ratios gives a note only when fewer than 5% of the dictionary papers use it"
+
+[limit.legend_title_words]
+value = 22
+source = "longest of 44 published main-figure legend titles: 22 words; 42 have 16 or fewer"
+
+[[spelling]]
+names = ["British", "American"]
+source = "one spelling for the whole text (Huber group writing tips: pick one and stick with it); Nature uses Oxford spelling, Nature Biotechnology and Nature Methods American"
+variants = [
+    ['analys(?:e[sd]?|ing)\b', 'analyz(?:e[sd]?|ing)\b'],
+    ['labell(?:ed|ing)\b', 'label(?:ed|ing)\b'],
+    ['modell(?:ed|ing)\b', 'model(?:ed|ing)\b'],
+    ['signall(?:ed|ing)\b', 'signal(?:ed|ing)\b'],
+    ['\bcolour', '\bcolor'],
+    ['\bartefact', '\bartifact'],
+    ['\bcentr(?:e|es|ed)\b', '\bcenter(?:s|ed)?\b'],
+    ['\bbehaviour', '\bbehavior'],
+    ['\bgrey\b', '\bgray\b'],
+    ['\btumour', '\btumor'],
+    ['\bfibre', '\bfiber'],
+    ['\bfavour', '\bfavor'],
+    ['\bcatalogue', '\bcatalog\b'],
+]
+
+[[spelling]]
+names = ["-ise", "-ize"]
+source = "one spelling for the whole text (Huber group writing tips: pick one and stick with it)"
+variants = [
+    ['\b(?:normal|optim|minim|maxim|summar|character|derivat|recogn|standard|parallel|ion|visual|categor|random|emphas|hypothes|util|local|general|quant)is(?:e[sd]?|ing|ation)\b',
+     '\b(?:normal|optim|minim|maxim|summar|character|derivat|recogn|standard|parallel|ion|visual|categor|random|emphas|hypothes|util|local|general|quant)iz(?:e[sd]?|ing|ation)\b'],
+]
+
+[[phrases]]
+id = "wordy-phrase"
+severity = "warn"
+scopes = ["prose", "legend"]
+source = "Duke Scientific Writing Resource, lesson 3; USC writing guide, concise writing; Sainani, Writing in the Sciences"
+pairs = [
+    ["a large majority of", "most"],
+    ["a majority of", "most"],
+    ["a large number of", "many"],
+    ["a number of", "several, or the count"],
+    ["has the capacity to", "can"],
+    ["has the ability to", "can"],
+    ["have the ability to", "can"],
+    ["lack the ability to", "cannot"],
+    ["whether or not", "whether"],
+    ["are in agreement", "agree"],
+    ["are of the same opinion", "agree"],
+    ["prior to", "before"],
+    ["subsequent to", "after"],
+    ["at this point in time", "now"],
+    ["due to the fact that", "because"],
+    ["regardless of the fact that", "although"],
+    ["in the event that", "if"],
+    ["in order to", "to"],
+    ["plays a key role in", "the specific action (regulates, limits, causes)"],
+    ["the question as to whether", "whether"],
+    ["there is no doubt but that", "no doubt"],
+    ["in a careful manner", "carefully"],
+    ["less frequently occurring", "rare"],
+    ["all three of the", "the three"],
+    ["small in size", "small"],
+]
+
+[[phrases]]
+id = "nominalisation"
+severity = "warn"
+scopes = ["prose", "legend"]
+source = "USC writing guide, concise writing; Sainani: verbs drive sentences whereas nouns slow them down"
+pairs = [
+    ["take action", "act"],
+    ["draw conclusions", "conclude"],
+    ["make assumptions", "assume"],
+    ["come to a conclusion", "conclude"],
+    ["take into consideration", "consider"],
+    ["make a determination", "determine"],
+    ["provides a review of", "reviews"],
+    ["have an effect on", "affect"],
+    ["has an effect on", "affects"],
+    ["give rise to", "cause"],
+    ["gives rise to", "causes"],
+]
+
+[[phrases]]
+id = "empty-opener"
+severity = "warn"
+scopes = ["prose", "legend"]
+source = "Duke Scientific Writing Resource, lesson 3: ineffectual phrases"
+pairs = [
+    ["note that", "state the point"],
+    ["it should be noted that", "state the point"],
+    ["it is important to note that", "state the point"],
+    ["it is important to realize", "state the point"],
+    ["it should be emphasized that", "state the point"],
+    ["as it is well known", "state the point, with a citation"],
+    ["it is well known that", "state the point, with a citation"],
+    ["as it has been shown", "state the point, with a citation"],
+    ["so-called", "the term itself"],
+]
+
+[[phrases]]
+id = "complex-word"
+severity = "warn"
+scopes = ["prose", "legend"]
+source = "Duke Scientific Writing Resource, lesson 3: overused complex words; Huber group writing tips"
+pairs = [
+    ["utilize", "use"],
+    ["utilizes", "uses"],
+    ["utilized", "used"],
+    ["utilise", "use"],
+    ["utilised", "used"],
+    ["utilization", "use"],
+    ["elucidate", "explain, show"],
+    ["elucidated", "explained, showed"],
+    ["methodology", "method"],
+    ["leverage", "use"],
+    ["leverages", "uses"],
+    ["leveraging", "using"],
+]
+
+[[phrases]]
+id = "redundant-pair"
+severity = "warn"
+scopes = ["prose", "legend"]
+source = "USC writing guide, concise writing; Duke Scientific Writing Resource, lesson 3"
+pairs = [
+    ["each and every", "each"],
+    ["first and foremost", "first"],
+    ["alter or change", "change"],
+    ["true and accurate", "accurate"],
+    ["end result", "result"],
+    ["completely eliminate", "eliminate"],
+    ["new and novel", "new"],
+    ["improved and modified", "improved"],
+    ["interesting and intriguing", "state the result"],
+    ["illustrate and demonstrate", "show"],
+    ["challenges and difficulties", "difficulties"],
+    ["nearly unique", "rare"],
+]
+
+[[phrases]]
+id = "intensifier"
+severity = "warn"
+scopes = ["prose", "legend"]
+source = "Duke Scientific Writing Resource, lesson 3: intensifiers and demeaning adverbs; Sainani: needless adverbs"
+pairs = [
+    ["very", "the measured value"],
+    ["extremely", "the measured value"],
+    ["obviously", "delete"],
+    ["clearly", "delete"],
+    ["undoubtedly", "delete"],
+    ["really", "delete"],
+    ["quite", "delete"],
+    ["basically", "delete"],
+    ["interestingly", "state the result"],
+    ["importantly", "state the result"],
+    ["notably", "state the result"],
+    ["strikingly", "state the result"],
+    ["remarkably", "state the result"],
+    ["surprisingly", "state the result"],
+]
+
+[[phrases]]
+id = "ai-phrase"
+severity = "warn"
+scopes = ["prose", "legend"]
+source = "stock phrases of language models: Wikipedia, Signs of AI writing (read 2026-12-07); humanizer skill v4.0.0 (blader); tropes.fyi; avoid-ai-writing (Bronsdon); stop-slop skill (H. Pandya)"
+pairs = [
+    ["a testament to", "state the evidence"],
+    ["in the realm of", "in"],
+    ["rich tapestry", "name the parts"],
+    ["tapestry", "name the parts"],
+    ["complex interplay", "name the interaction"],
+    ["intricate interplay", "name the interaction"],
+    ["evolving landscape", "field"],
+    ["diverse array", "name the items"],
+    ["at its core", "delete"],
+    ["when it comes to", "for"],
+    ["at the end of the day", "delete"],
+    ["needless to say", "delete"],
+    ["it goes without saying", "delete"],
+    ["the reality is that", "delete"],
+    ["the fact of the matter", "delete"],
+    ["the heart of the matter", "state the point"],
+    ["what really matters", "state the point"],
+    ["simply put", "delete"],
+    ["to put it simply", "delete"],
+    ["the bottom line", "state the point"],
+    ["moving forward", "delete, or name the next step"],
+    ["only time will tell", "state the open question"],
+    ["think of it as", "state what it is"],
+    ["let that sink in", "delete"],
+    ["without further ado", "delete"],
+    ["deep dive", "analysis"],
+    ["dive into", "examine"],
+    ["dives into", "examines"],
+    ["diving into", "examining"],
+    ["embark on", "start"],
+    ["embarks on", "starts"],
+    ["embarked on", "started"],
+    ["harness the power of", "use"],
+    ["harnesses the power of", "uses"],
+    ["harnessing the power of", "using"],
+    ["empower", "allow"],
+    ["empowers", "allows"],
+    ["empowered", "allowed"],
+    ["empowering", "allowing"],
+    ["unlock", "allow, give"],
+    ["unlocks", "allows, gives"],
+    ["unlocking", "allowing, giving"],
+    ["unleash", "release"],
+    ["unleashes", "releases"],
+    ["spearhead", "lead"],
+    ["spearheaded", "led"],
+]
+
+[[term]]
+id = "em-dash"
+pattern = '—'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'em dash: use a subordinate clause, a colon or a new sentence'
+source = "Wikipedia, Signs of AI writing: overuse of em dashes"
+
+[[term]]
+id = "mz-italic"
+pattern = '(?<![*\w])m/z(?![*\w])'
+scopes = ["prose", "legend"]
+severity = "error"
+message = 'italic: *m/z*'
+source = "IUPAC recommendations 2013, definitions of terms relating to mass spectrometry: m/z in italics"
+
+[[term]]
+id = "range-hyphen"
+pattern = '(?<![\w.,:/−–-])\d+(\.\d+)?-\d+(\.\d+)?(?![\w:/−–-])'
+scopes = ["prose", "legend", "canvas"]
+severity = "error"
+message = 'en dash in a numeric range: 3–5'
+source = "house style of the Nature journals: an en dash in a numeric range"
+
+[[term]]
+id = "e-notation"
+pattern = '(?<![\w.])\d(\.\d+)?e[+-]?\d+\b'
+scopes = ["prose", "legend", "canvas"]
+severity = "warn"
+message = 'write 10⁵ or 1 × 10⁵: "1e5" is code notation'
+source = "1e5 is code notation: journals print powers of ten"
+
+[[term]]
+id = "percent-space"
+pattern = '\d\s%'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'no space before %'
+source = "usage of 8 published papers: 103 without a space, 0 with"
+
+[[term]]
+id = "times-sign"
+pattern = '\d\s?×(?!\s?10)'
+scopes = ["prose"]
+kinds = ["introduction", "results", "discussion"]
+severity = "warn"
+message = 'write "-fold" or "times" in running text'
+source = "usage of 8 published papers: no N× in the main text"
+
+[[term]]
+id = "connector"
+pattern = '(?:^|(?<=[.!?]\s))(Moreover|Furthermore|Additionally),'
+scopes = ["prose"]
+severity = "info"
+message = 'rare connector: 7 sentences of 8 published papers start with Moreover or Furthermore'
+source = "usage of 8 published papers, 34,786 words"
+
+[[term]]
+id = "statistic-spacing"
+pattern = '(?<![\w])\*?[nNPq]\*?=\s?\d'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'spaces around the equals sign: *n* = 3'
+source = "usage of published legends: 88 with spaces, 4 without (author manuscript)"
+
+[[term]]
+id = "promotional-word"
+pattern = '(?i)\b(novel|powerful|state-of-the-art|cutting-edge|unprecedented|revolutionar\w+|groundbreaking|seamless\w*|game-chang\w+|breakthrough|best-in-class|superior)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'promotional word: state the measured fact'
+source = "Springer Nature, six ways to improve your writing"
+
+[[term]]
+id = "nominalisation-verb"
+pattern = '(?i)\b(?:perform(?:s|ed|ing)?|conduct(?:s|ed)?|carr(?:y|ied) out|ma(?:ke|kes|de|king)|undert(?:ake|ook))\s+(?:an?|the)\s+(?:\w+\s+)?(?:analysis|comparison|investigation|evaluation|examination|assessment|determination|estimation|quantification|optimi[sz]ation|identification|characteri[sz]ation|calculation|measurement|selection)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'put the action in the verb: "analysed", not "performed an analysis of"'
+source = "Sainani, Writing in the Sciences: verbs drive sentences whereas nouns slow them down"
+
+[[term]]
+id = "there-is"
+pattern = '(?:^|(?<=[.!?]\s))There\s+(?:is|are|was|were|exists?|remains?)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'start with the subject, not "There is"'
+source = "Sainani, Writing in the Sciences: eliminate superfluous uses of there are and there is"
+
+[[term]]
+id = "it-is-opener"
+pattern = '(?:^|(?<=[.!?]\s))It\s+(?:is|was|has\s+been|can\s+be|should\s+be|must\s+be)\s+(?:\w+\s+)?(?:shown|known|noted|clear|evident|apparent|important|possible|reported|demonstrated|emphasi[sz]ed|well\s+known)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'start with the subject, not "It is ... that"'
+source = "Springer Nature, six ways to improve your writing: avoid expletive openers"
+
+[[term]]
+id = "passive-citation"
+pattern = '(?i)\b(?:has|have|had)\s+(?:long\s+|previously\s+)?been\s+(?:shown|known|reported|demonstrated|observed|suggested|described|proposed)\b'
+scopes = ["prose"]
+severity = "warn"
+message = 'name who showed it: "X showed", not "it has been shown"'
+source = "Sainani, Writing in the Sciences: use the active voice"
+
+[[term]]
+id = "hedge-stack"
+pattern = '(?i)\b(?:may|might|could|can)\s+(?:possibly|perhaps|potentially|conceivably)\b|\b(?:suggests?|indicates?|appears?|seems?)\s+(?:that\s+)?(?:\w+\s+){0,3}(?:may|might|could|possibly|perhaps)\b|\b(?:possibly|perhaps)\s+(?:may|might|could)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'one hedge is enough'
+source = "Duke Scientific Writing Resource, lesson 3: a single hedge should satisfy your urge to cushion your claims"
+
+[[term]]
+id = "vague-modifier"
+pattern = '(?i)\b(?:very|extremely|highly|substantially|considerably|dramatically|markedly|greatly)\s+(?:large|small|high|low|increased?|decreased?|reduced?|improved?|better|worse|faster|slower)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'give the number in place of the modifier'
+source = "USC writing guide, concise writing"
+
+[[term]]
+id = "proof-claim"
+pattern = '(?i)\b(dis)?prov(e[sdn]?|ing)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'data support or indicate: they do not prove'
+source = "UNC Writing Center, scientific reports"
+
+[[term]]
+id = "comprised-of"
+pattern = '(?i)\bcomprised\s+of\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'write "comprises" or "consists of"'
+source = "ACS standards of scientific writing: never write is comprised of"
+
+[[term]]
+id = "contraction"
+pattern = '''(?i)\b(?:don|doesn|didn|isn|aren|wasn|weren|couldn|wouldn|shouldn|won|hasn|haven|hadn)[’']t\b|\b(?:it|that|there|let)[’']s\b'''
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'no contraction'
+source = "ACS standards of scientific writing: avoid contractions"
+
+[[term]]
+id = "compared-to"
+pattern = '(?i)\bcompared\s+to\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'write "compared with" for a comparison of like items'
+source = "UConn scientific writing hints"
+
+[[term]]
+id = "respectively"
+pattern = '(?i)\brespectively\b'
+scopes = ["prose", "legend"]
+severity = "info"
+message = 'check that the pairing is needed: "respectively" makes the reader map two lists'
+source = "Duke Scientific Writing Resource, lesson 3: ineffectual phrases"
+
+[[term]]
+id = "ai-significance"
+pattern = '''(?i)\b(?:a|an|the|enduring|lasting)\s+testament\s+(?:to|of)\b|\bstands?\s+as\s+(?:a|an|the)\b|\bserves?\s+as\s+(?:a|an)\s+(?:testament|reminder|beacon|symbol)\b|\b(?:marks?|marked|marking|represents?)\s+(?:a|an)\s+(?:pivotal|significant|key|major|crucial|important|new)\s+(?:moment|shift|turning\s+point|milestone|chapter|era)\b|\bwatershed\s+moment\b|\bsetting\s+the\s+stage\s+for\b|\bindelible\s+mark\b|\b(?:reflect(?:s|ed|ing)?|part\s+of|contribut\w+\s+to)\s+(?:a|the)\s+(?:broader|wider|larger|growing|ongoing)\s+(?:trend|movement|shift|pattern|effort|conversation|discussion|debate)\b|\bboasts?\b'''
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'inflated significance: state what the result shows'
+source = "Wikipedia, Signs of AI writing: undue emphasis on significance, legacy and broader trends; avoidance of 'is'; 'boasts' at 10 times its 2020 frequency in 2024 (Juzek and Ward, arXiv 2412.11385)"
+
+[[term]]
+id = "ai-crucial-role"
+pattern = '(?i)\bplay(?:s|ed|ing)?\s+(?:a|an)\s+(?:crucial|pivotal|vital|critical|significant|central|important|essential|fundamental)\s+role\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'name the action (regulates, limits, causes), not "plays a ... role"'
+source = "humanizer skill v4.0.0 (blader), inflated significance; Wikipedia, Signs of AI writing"
+
+[[term]]
+id = "ai-importance-verb"
+pattern = '(?i)\b(?:underscor(?:e|es|ed|ing)|highlight(?:s|ed|ing)?|emphasi[sz](?:e|es|ed|ing)|underlin(?:e|es|ed|ing)|reinforc(?:e|es|ed|ing))\s+(?:the\s+|its\s+|their\s+)?(?:importance|significance|necessity|critical\s+role|pivotal\s+role|vital\s+role|need\s+for|value\s+of|potential\s+of)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'state the consequence, not that the result is important'
+source = "Wikipedia, Signs of AI writing: superficial analyses; 'underscores' at 13.8 times its expected frequency in 2024 (Kobak et al., Sci. Adv. 2025)"
+
+[[term]]
+id = "ai-participle-tail"
+pattern = '(?i),\s+(?:highlighting|underscoring|emphasi[sz]ing|showcasing|symboli[sz]ing|fostering|cultivating)\s+(?:the|its|their|a|an|how|that)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'a comma and an -ing verb that only comments on the result: give the result its own sentence'
+source = "Wikipedia, Signs of AI writing: superficial analyses with -ing endings"
+
+[[term]]
+id = "ai-stock-metaphor"
+pattern = '(?i)\bshed(?:s|ding)?\s+(?:new\s+|further\s+|important\s+|valuable\s+)?light\s+(?:on|upon)\b|\bpav(?:e|es|ed|ing)\s+the\s+way\s+(?:for|to)\b|\bopen(?:s|ed|ing)?\s+(?:up\s+)?(?:new\s+|exciting\s+)?(?:avenues|horizons|doors|frontiers)\b|\blay(?:s|ing)?\s+the\s+(?:groundwork|foundation)\s+for\b|\bnavigat(?:e|es|ed|ing)\s+(?:the\s+|these\s+|such\s+)?(?:complex(?:ity|ities)|intricac(?:y|ies)|challenges|landscape|nuances|maze)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'stock metaphor: state what the result shows or allows'
+source = "avoid-ai-writing (Bronsdon), transition phrases and tier 2 words; tropes.fyi"
+
+[[term]]
+id = "ai-outlook"
+pattern = '(?i)\bthe\s+future\s+(?:looks|is|holds)\s+(?:bright|promising|exciting)\b|\bexciting\s+(?:times|opportunities|possibilities|developments)\s+(?:lie\s+)?ahead\b|\bis\s+poised\s+to\b|\bholds?\s+(?:great\s+|significant\s+|considerable\s+|immense\s+|much\s+)?promise\b|\bdespite\s+(?:these|its|their|such)\s+(?:\w+\s+)?(?:challenges|obstacles|setbacks|difficulties|hurdles)\b|\bfaces?\s+(?:several|numerous|many|significant|ongoing)\s+(?:challenges|obstacles|hurdles)\b|\bcontinues?\s+to\s+thrive\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'generic outlook: state the next experiment or the open question'
+source = "Wikipedia, Signs of AI writing: outline-like conclusions about challenges and future prospects; avoid-ai-writing (Bronsdon); 'holds' 3.2 and 'promise' 2.6 times expected in 2024 (Kobak et al., Sci. Adv. 2025)"
+
+[[term]]
+id = "ai-setting"
+pattern = '''(?i)\bin\s+today(?:'s|’s)\s+(?:\w+[-\s]){0,3}(?:world|landscape|era|age|society|environment|climate)\b|\bin\s+(?:an|the)\s+(?:era|age)\s+of\b|\bin\s+the\s+(?:rapidly|ever)[-\s](?:evolving|changing|growing)\s+(?:world|landscape|field|realm)\b'''
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'generic scene-setting opener: start with the fact'
+source = "avoid-ai-writing (Bronsdon), transition phrases; stop-slop skill (H. Pandya), filler"
+
+[[term]]
+id = "ai-false-contrast"
+pattern = '''(?i)\b(?:it|this|that|these|they)(?:'s|’s|\s+is|\s+are|'re|’re)\s+not\s+(?:just\s+|merely\s+|simply\s+|only\s+|about\s+)?[^.;!?]{2,90}[,;:—–]\s*(?:it|this|that|they)(?:'s|’s|\s+is|\s+are|'re|’re)\b|\b(?:this|that|it)\s+does\s+not\s+mean\b[^.!?]{3,140}[.!?]\s+(?:it|this|that)\s+means\b|\b(?:the\s+)?(?:question|issue|problem|point)\s+is\s+not\s+[^.!?]{3,100}[.!?]\s+the\s+(?:real\s+|true\s+)?(?:question|issue|problem|point)\s+is\b|\brather\s+than\s+(?:simply|merely|just|only)\b|\binstead\s+of\s+(?:simply|merely|just)\b|\bnot\s+merely\b|\bnot\s+just\b[^.!?;]{2,80}\bbut\b|\bno\s+\w+(?:\s+\w+){0,2},\s+no\s+\w+(?:\s+\w+){0,2},\s+(?:just|only|simply)\b|\bthis\s+is\s+not\s+to\s+say\b|\bone\s+might\s+be\s+tempted\b|\bit\s+would\s+be\s+easy\s+to\s+(?:just|simply)\b|\b(?:is|are)\s+not\s+(?:a|an)\s+\w+\s+but\s+(?:a|an)\s+(?:mirror|window|bridge|lens|compass|map|foundation|journey)\b'''
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'contrast with a claim that nobody made ("not just X, but Y"): state Y'
+source = "Wikipedia, Signs of AI writing: negative parallelisms; humanizer skill v4.0.0 (blader), not X but Y, arguing with no one; stop-slop skill (H. Pandya), binary contrasts"
+
+[[term]]
+id = "ai-worth-noting"
+pattern = '''(?i)\bit(?:\s+is|'s|’s)\s+(?:also\s+)?(?:worth\s+(?:noting|mentioning|highlighting|emphasi[sz]ing|remembering)|(?:crucial|essential|interesting)\s+to\s+(?:note|mention|highlight|emphasi[sz]e|recogni[sz]e|remember))\b|\bit\s+bears\s+mentioning\b|\bit\s+is\s+noteworthy\s+that\b'''
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'state the point'
+source = "Wikipedia, Signs of AI writing: didactic disclaimers; tropes.fyi"
+
+[[term]]
+id = "ai-vague-attribution"
+pattern = '(?i)\b(?:experts|observers|critics|analysts|commentators)\s+(?:argue|believe|suggest|say|agree|note)\b|\b(?:some|many|several)\s+(?:critics|experts|observers|analysts)\s+(?:argue|believe|suggest|say|have)\b|\bindustry\s+(?:reports|experts|leaders)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'name the source and cite it'
+source = "Wikipedia, Signs of AI writing: vague attributions and overgeneralization"
+
+[[term]]
+id = "ai-announcement"
+pattern = '''(?i)\bin\s+this\s+(?:section|article|paper|chapter|review),?\s+we\s+(?:will|shall)\s+(?:explore|examine|discuss|delve|look\s+at|dive|cover|unpack)\b|\bas\s+we(?:'ve|’ve|\s+have)\s+seen\b|\blet(?:'s|’s|\s+us)\s+(?:dive|delve|explore|unpack|break|take\s+a\s+(?:closer\s+)?look|examine|walk\s+through|start\s+by)\b|\bhere(?:'s|’s|\s+is)\s+(?:the\s+(?:thing|kicker|catch|key|takeaway|truth)|why\s+(?:this|it)\s+matters)\b|\bthe\s+(?:real|true|deeper|underlying)\s+(?:question|issue|story|problem|insight)\s+(?:is|here|lies)\b|\b(?:two|three|four|five)\s+(?:key\s+|main\s+|critical\s+|essential\s+)(?:factors|considerations|reasons|takeaways|principles|pillars|insights|lessons)\b|\bto\s+be\s+(?:fair|transparent|upfront|clear),|\bin\s+the\s+interest\s+of\s+(?:full\s+)?(?:disclosure|transparency)\b|\bthat\s+distinction\s+matters\b|\bthe\s+(?:message|lesson|takeaway)\s+(?:is|was)\s+clear\b|\bthis\s+(?:shows|illustrates|demonstrates)\s+the\s+importance\s+of\b|\bimagine\s+(?:a|an)\s+(?:world|future|scenario)\b|(?:^|[.!?]\s+)(?:the\s+)?(?:result|catch|kicker|upshot|truth|answer|problem|solution)\?\s+\S'''
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'the sentence announces or frames the content: state the content'
+source = "tropes.fyi: fractal summaries, staged run-up, tie-back; humanizer skill v4.0.0 (blader): sayings that sound deep, one-line closers, narrated candor"
+
+[[term]]
+id = "ai-second-person"
+pattern = '''(?i)\byou(?:rs?|'ll|’ll|'re|’re|'ve|’ve)?\b'''
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'a manuscript does not address the reader: name the subject'
+source = "avoid-ai-writing (Bronsdon), template phrases; Wikipedia, Signs of AI writing: collaborative communication"
+
+[[term]]
+id = "ai-hollow-adverb"
+pattern = '(?i)\b(?:genuinely|honestly|frankly|quietly)\b|\bdeeply\s+(?:rooted|embedded|intertwined|ingrained)\b|\bfundamentally\s+(?:reshap\w+|chang\w+|transform\w+|alter\w+)\b|\bprofoundly\s+(?:impact|shap|influenc|reshap|transform|alter)\w*\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'adverb that adds emphasis without a measurement: delete it or give the value'
+source = "tropes.fyi: magic adverbs; avoid-ai-writing (Bronsdon), hollow intensifiers; stop-slop skill (H. Pandya), AI-overused intensifiers"
+
+[[term]]
+id = "ai-tradeoff"
+pattern = '(?i)\bwithout\s+(?:sacrificing|compromising)\s+(?:on\s+)?(?:the\s+)?(?:quality|performance|security|flexibility|speed|control|accuracy|reliability|sensitivity|specificity|precision|recall)\b|,\s+no\s+(?:guessing|tuning|fuss|hassle|surprises|compromises|trade-?offs|waiting|setup|configuration)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'a benefit claimed without its cost: give the two measured values'
+source = "avoid-ai-writing (Bronsdon), tradeoff-free promises; humanizer skill v4.0.0 (blader)"
+
+[[term]]
+id = "ai-promotional"
+pattern = '(?i)\b(?:breathtaking|nestled|bustling|vibrant|paradigm-shifting|unparalleled|stunning|world-class)\b|\brich\s+(?:cultural\s+)?(?:heritage|history)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'promotional word: state the measured fact'
+source = "Wikipedia, Signs of AI writing: promotional and advertisement-like language"
+
+[[term]]
+id = "ai-emoji"
+pattern = '[\U0001F300-\U0001FAFF✅❌✨⭐⚠]'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'no emoji or pictograph in manuscript text'
+source = "Wikipedia, Signs of AI writing: emoji"
+
+[[term]]
+id = "ai-heading"
+pattern = '^[A-Z][\w–-]*(?:\s+(?:of|and|the|in|for|on|to|a|an|with|or|by|from|as|at))*(?:\s+[A-Z][a-z][\w–-]*(?:\s+(?:of|and|the|in|for|on|to|a|an|with|or|by|from|as|at))*){2,}$|^(?i:Challenges\s+and\s+(?:Future|Opportunities|Limitations)|Future\s+(?:Outlook|Prospects|Directions)|Key\s+Takeaways|Conclusions?\s+and\s+Future)\b'
+scopes = ["prose"]
+severity = "warn"
+message = 'heading in title case or from a stock outline: write the result of the section in sentence case'
+source = "Wikipedia, Signs of AI writing: title case in headings, outline-like conclusions; Nature formatting guide: subheadings"
+
+[[term]]
+id = "ai-residue-chat"
+pattern = '''(?i)\bas\s+(?:an?\s+)?(?:AI|artificial\s+intelligence)(?:\s+language)?\s+(?:model|assistant|chatbot)\b|\bas\s+a\s+large\s+language\s+model\b|\bI\s+am\s+an\s+AI\b|\b(?:certainly|sure|of\s+course|absolutely)[!,:]?\s+here(?:'s|’s|\s+is|\s+are)\b|\bhere(?:'s|’s|\s+is)\s+(?:a\s+|an\s+|the\s+|your\s+)?(?:revised|rewritten|possible|draft|updated|polished|improved|shortened|concise)\b|\bI\s+hope\s+this\s+helps\b|\blet\s+me\s+know\s+if\b|\bis\s+there\s+anything\s+else\b|\bwould\s+you\s+like\s+me\s+to\b|\bfeel\s+free\s+to\b|\bhappy\s+to\s+(?:help|elaborate)\b|\b(?:as\s+of|since|up\s+to|up\s+until)\s+my\s+last\s+(?:knowledge\s+|training\s+)?(?:update|cut-?off)\b|\bmy\s+(?:knowledge|training(?:\s+data)?)\s+cut-?off\b|\bI(?:'|’)m\s+(?:very\s+|so\s+)?sorry,?\s+but\b|\bI\s+(?:don(?:'|’)t|do\s+not)\s+have\s+(?:access\s+to|real-time)\b|\bI\s+can(?:not|'t|’t)\s+(?:directly|assist|help|browse|access|offer)\b|\bregenerate\s+response\b|\bit(?:'|’)s\s+(?:advisable|recommended)\s+to\s+(?:search|consult)\b|\bnewer\s+studies\s+may\s+have\s+been\s+published\b|\bin\s+the\s+provided\s+(?:search\s+results|sources|text|document)\b'''
+scopes = ["prose", "legend", "canvas"]
+severity = "error"
+message = 'text of a chatbot left in the manuscript: delete it and check the paragraph'
+source = "Glynn, Academ-AI dataset (arXiv 2024): 'Certainly, here' in 31.8%, knowledge cut-off in 49.0%, 'Regenerate response' in 11.6% of 500 published cases; Retraction Watch 2023-10-06; Wikipedia, Signs of AI writing: collaborative communication"
+
+[[term]]
+id = "ai-residue-token"
+pattern = '''contentReference\[oaicite:\d+\]|\[oai_citation:\d+|\boaicite\b|turn\d+(?:search|image|news|file|view)\d+|\[cite: ?\d+(?:, ?\d+)*\]|\[span_\d+\]\((?:start|end)_span\)|grok_render_citation_card_json|<grok-card\b|【\d+†[^】\n]*】|\[(?:attached_file|web):\d+\]|ppl-ai-file-upload|\bwriting\{variant=|[?&](?:utm_source=(?:chatgpt\.com|openai|copilot\.com)|referrer=grok\.com)'''
+scopes = ["file", "legend", "canvas"]
+severity = "error"
+message = 'citation token or tracking link of a chatbot: remove it and verify the reference at its source'
+source = "Wikipedia, Signs of AI writing, Markup: ChatGPT, Gemini, Grok, DeepSeek and Perplexity citation artefacts; utm_source"
+
+[[term]]
+id = "ai-residue-placeholder"
+pattern = '''(?i)\[(?:Insert|Add\s+your|Your|Describe|Link\s+to|Name\s+of|Author,?\s+Year|Citation\s+needed)\b[^\]\n]{0,200}\]|(?-i:\bINSERT_[A-Z0-9_]+|\bPASTE_[A-Z_]+_HERE\b)|\b(?:19|20)\d\d-XX(?:-(?:XX|\d\d))?\b|https?://(?:www\.)?example\.com\b|\bdelete\s+this\s+section\s+before\s+(?:submission|submitting|publication)\b|\blorem\s+ipsum\b'''
+scopes = ["prose", "legend"]
+severity = "error"
+message = 'template placeholder left in the text'
+source = "Wikipedia, Signs of AI writing: phrasal templates and placeholder text"

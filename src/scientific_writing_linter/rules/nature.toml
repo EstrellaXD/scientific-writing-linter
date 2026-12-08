@@ -1,0 +1,182 @@
+# Profile of the Nature journals: formatting guide, statistics checklist and the Article limits of Nature Biotechnology.
+# Select it with profiles = ["nature"] in swlint.toml. Replace a limit there when the journal or the article type differs.
+
+[structure.discussion_subheadings]
+value = false
+source = "Nature Biotechnology, preparing your submission: the Discussion does not contain subheadings"
+
+[structure.methods_tables]
+value = false
+source = "Nature formatting guide: the Methods section cannot contain figures or tables"
+
+[structure.methods_headings]
+value = ["statistic", "reporting summary", "data availability", "code availability"]
+source = "Nature Biotechnology Methods requirements"
+
+[limit.abstract_words]
+value = 150
+source = "Nature Biotechnology Article: abstract up to 150 words, unreferenced"
+
+[limit.main_text_words]
+value = 3000
+source = "Nature Biotechnology Article: main text 3,000 words"
+
+[limit.main_figures]
+value = 6
+source = "Nature Biotechnology Article: up to 6 display items"
+
+[limit.extended_data_figures]
+value = 10
+source = "Nature Biotechnology: a maximum of 10 Extended Data display items"
+
+[limit.legend_words_initial]
+value = 250
+source = "Nature initial submission: figure legends of <250 words each; formatting guide: fewer than 300"
+
+[limit.legend_words]
+value = 380
+source = "longest of 44 published main-figure legends: 380 words; Nature formatting guide: fewer than 300"
+
+[[term]]
+id = "statistic-italic"
+pattern = '(?<![*\w])[nPqr] [=<>≤≥] ?[\d−-]'
+scopes = ["prose", "legend"]
+severity = "error"
+message = 'italic statistic symbol: *n*, *P*, *q*, *r*'
+source = "Nature statistics rules"
+
+[[term]]
+id = "callout-form"
+pattern = '\bED ?\d+[a-z]?\b|\bED Fig|\bExtended (Data )?Figure|\bExtended Fig|\bFigs? \d'
+scopes = ["prose", "legend"]
+severity = "error"
+message = 'write "Fig. 1" or "Extended Data Fig. 1"'
+source = "Nature formatting guide: cited in the form Fig. 1, Extended Data Fig. 1"
+
+[[term]]
+id = "callout-figure-word"
+pattern = '(?<=[a-z,;(] )Figures? \d'
+scopes = ["prose", "legend"]
+severity = "error"
+message = 'write "Fig." within a sentence'
+source = "Nature formatting guide: cited in the form Fig. 1; 7 published papers have no mid-sentence Figure N"
+
+[[term]]
+id = "callout-panel-list"
+pattern = 'Fig\. \d+[a-z](?:, [b-z]\b|-[a-z]\b)'
+scopes = ["prose", "legend"]
+severity = "error"
+message = 'panel lists have no space and ranges take an en dash: "Fig. 1a,b", "Fig. 1a–c"'
+source = "usage of the 5 published papers in Nature, Nature Biotechnology and Nature Methods: 32 lists without a space, 0 with; 18 en-dash ranges, 0 hyphens"
+
+[[term]]
+id = "legend-panel-label"
+pattern = '\*\*[a-z]\*\* (?=[A-Z])'
+scopes = ["legend"]
+severity = "error"
+message = 'a comma follows the panel letter: **a**, Text'
+source = "usage of 123 panel entries in Nature, Nature Biotechnology and Nature Methods: all take a comma"
+
+[[term]]
+id = "legend-entry-capital"
+pattern = '(?:(?<=\. )|(?<=\n))\*\*[a-z]\*\*, [a-z]'
+scopes = ["legend"]
+severity = "warn"
+message = 'a panel entry starts with a capital letter'
+source = "usage of 123 panel entries in Nature, Nature Biotechnology and Nature Methods"
+
+[[term]]
+id = "supplementary-word"
+pattern = '(?<!Supplementary )\b(Table|Note|Fig\.|Video) S\d+'
+scopes = ["prose", "legend"]
+severity = "error"
+message = 'write "Supplementary" each time'
+source = "Nature formatting guide: include the word Supplementary each time one is mentioned"
+
+[[term]]
+id = "footnote"
+pattern = '\[\^[^\]]+\]'
+scopes = ["prose", "legend"]
+severity = "error"
+message = 'no footnotes'
+source = "Nature formatting guide: footnotes are not supported"
+
+[[term]]
+id = "unit-space"
+pattern = '(?<![\w.])\d+(\.\d+)?(ppm|mM|µM|nM|mg|µg|ml|µl|min|Da|kDa|GB|MB|TB|µm|mm)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'one space between number and unit'
+source = "Nature formatting guide: a single space between the number and the unit"
+
+[[term]]
+id = "thousands-comma"
+pattern = '(?<![\w.,/:−–-])(?!(?:19|20)\d\d\b)\d{4,}(?![\w/:−–-]|[.,]\d)'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'comma in thousands: 1,000'
+source = "Nature formatting guide: thousands should be separated by commas"
+
+[[term]]
+id = "legend-panel-word"
+pattern = '\bPanels? [A-Za-z]\b'
+scopes = ["legend"]
+severity = "error"
+message = 'panel references are bold letters: **a**,'
+source = "usage of published legends in Nature, Nature Biotechnology and Nature Methods: panels are bold lower-case letters"
+
+[[term]]
+id = "legend-position-word"
+pattern = '(?i)\b(top|bottom|left(?! out)|right)\b'
+scopes = ["legend"]
+severity = "warn"
+message = 'avoid "top", "bottom", "left", "right" in a legend'
+source = "Nature Communications formatting sheet"
+
+[[term]]
+id = "legend-method-parameter"
+pattern = '\b\d+(\.\d+)?[\s-]?ppm\b'
+scopes = ["legend"]
+severity = "warn"
+message = 'no method parameters or tolerances in a legend: they go to Methods'
+source = "Nature formatting guide: legends should not contain any details of methods"
+
+[[term]]
+id = "legend-n-exact"
+pattern = '\*n\* (= \d+\s?[–-]\s?\d+|[≈~])'
+scopes = ["legend"]
+severity = "warn"
+message = 'give exact *n* values, not a range'
+source = "Nature statistics checklist: provide the exact n values"
+
+[[term]]
+id = "legend-n-unit"
+pattern = '\*n\* = [\d,]+(?![\d,])(?![^.;]{0,60}\b(?:mice|animals|samples|replicates|experiments|acquisitions|files|spectra|features|hearts|injections|cohorts|runs|compounds|ions|per)\b)'
+scopes = ["legend"]
+severity = "warn"
+message = 'say what *n* counts'
+source = "Nature statistics checklist: specifically define the replicates"
+
+[[term]]
+id = "legend-p-exact"
+pattern = '\*P\* [<≤] ?0?\.\d'
+scopes = ["legend"]
+severity = "warn"
+message = 'give the exact *P* value'
+source = "Nature statistics checklist: exact values for both significant and non-significant P values"
+
+[[term]]
+id = "legend-symbol-glyph"
+pattern = '[▲△▼▽●○■□◆◇★☆]'
+scopes = ["legend"]
+severity = "error"
+message = 'write symbols in words: "open red triangles"'
+source = "Nature formatting guide: use verbal cues to describe keys, not visual cues or symbols"
+
+[[term]]
+id = "legend-representative"
+pattern = '(?i)\brepresentative\b'
+scopes = ["legend"]
+severity = "warn"
+message = 'for a representative result, give the number of times the measurement was repeated'
+source = "Nature statistics checklist"

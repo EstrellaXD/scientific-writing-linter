@@ -1,0 +1,183 @@
+# scientific-writing-linter
+
+A linter for scientific manuscripts written in Markdown. It checks the prose, the figure legends, the vocabulary and the
+marks of text from a language model. Each rule and each limit names its source: a journal guide, a writing course, or a
+measurement on published papers.
+
+The package has no dependencies. It needs Python 3.12 or later.
+
+## Install
+
+```sh
+uv tool install git+https://github.com/EstrellaXD/scientific-writing-linter
+```
+
+To run it without an installation:
+
+```sh
+uvx --from git+https://github.com/EstrellaXD/scientific-writing-linter swlint draft.md
+```
+
+## Use
+
+Without a configuration file, name the Markdown files. Each file is one part of the manuscript. The linter reads the kind
+of the part from the file name (`abstract`, `introduction`, `results`, `discussion`, `methods`, `supplement`); a file with
+none of these words is checked as Results.
+
+```sh
+swlint draft.md                         # general rules
+swlint abstract.md results.md --profile nature
+swlint draft.md --slop                  # only the marks of language-model text
+swlint draft.md --select 'ai-*' sentence-length
+swlint draft.md --errors                # hide warnings and notes
+```
+
+With a `swlint.toml` in the manuscript folder (or a folder above the working directory), run `swlint` with no argument.
+A scope (`prose`, `legend`) limits the checks. A part or a legend name limits the files.
+
+```sh
+swlint                      # all parts and legends
+swlint prose results.md     # one scope, one part
+swlint legend fig2          # one legend
+```
+
+The output has one line for each finding (`examples/draft.md`, expected output in `examples/expected.txt`), a count for each rule, and a table of the sentence lengths of each part against
+published papers. The exit status is 1 when an error is found.
+
+```
+examples/draft.md:5: error [range-hyphen] en dash in a numeric range: 3–5 (house style of the Nature journals: ...)  «The activity fell 3-5 fold between»
+examples/draft.md:5: warn [hedge-stack] one hedge is enough (Duke Scientific Writing Resource, lesson 3: ...)  «which may possibly reflect»
+examples/draft.md:7: warn [ai-false-contrast] contrast with a claim that nobody made ("not just X, but Y"): state Y (...)
+```
+
+## What it checks
+
+| Group | Rules |
+|---|---|
+| Sentences and paragraphs | sentence length, clause joints, hedges in one sentence, repeated openers, paragraph length, numbers in one paragraph, median sentence length against published papers |
+| Wording | wordy phrases, nominalisations, empty openers, complex words, redundant pairs, intensifiers, promotional words, expletive openers, stacked hedges, vague modifiers |
+| Typography | en dash in numeric ranges, units, thousands, percent sign, statistic symbols, code notation of powers of ten, one spelling (British or American, -ise or -ize) |
+| Structure | lists in the body, one-paragraph abstract without citations, word limits, figure callouts in sequence, callouts against the legends |
+| Legends | length, title, sentence length, panel order, undefined abbreviations, abbreviations with two definitions, statistics (named test, sidedness, exact *n* and *P*, error bars) |
+| Language-model text | stock phrases and constructions (`ai-*`), chatbot residue (assistant phrases, citation tokens, tracking links, template placeholders), words in excess use since 2023 (`llm-vocabulary`), transition adverbs as sentence openers, em dashes |
+| Field vocabulary | words that no paper of your field dictionary uses (`field-vocabulary`), words that few papers use (`rare-word`) |
+
+`--slop` selects the group "Language-model text". The table of excess words comes from Kobak et al. (Science Advances 2025):
+for each style word, the frequency in the PubMed abstracts of 2024 divided by the frequency projected from 2021 and 2022.
+A word at 3 times its expected frequency gives a warning.
+
+## Rules and their layers
+
+The rules are TOML tables in three layers. A later layer adds entries, or replaces the entry with the same `id` or name.
+
+1. `rules/base.toml`: rules for scientific prose in general. Always active.
+2. A profile. `rules/nature.toml` holds the formatting guide of the Nature journals, the Nature statistics checklist and the
+   Article limits of Nature Biotechnology. Select it with `profiles = ["nature"]` or `--profile nature`.
+3. `swlint.toml`: the rules of your manuscript.
+
+A limit that no layer defines is not checked.
+
+```toml
+profiles = ["nature"]
+disable = ["em-dash", "respectively"]
+
+[parts]
+"abstract.md" = "abstract"
+"introduction.md" = "introduction"
+"results.md" = "results"
+"discussion.md" = "discussion"
+"methods.md" = "methods"
+
+[legends]
+files = ["figures/fig*.md"]
+
+[markdown]
+stop_headings = ["References", "Draft history"]
+
+[limit.abstract_words]
+value = 200
+source = "journal X, guide for authors"
+
+[legend]
+known_abbreviations = ["NMR", 'PXD\d+']
+
+[vocabulary]
+dictionaries = { field = "lint/vocabulary.tsv", library = "lint/vocabulary-zotero.tsv" }
+queries = ['proteomics[Title/Abstract] AND "Nat Methods"[Journal] AND 2018:2026[pdat]']
+
+[[vocabulary.accepted]]
+words = ["hypomorph"]
+source = "technical term"
+
+[[term]]
+id = "old-gene-name"
+pattern = '\bGENE1\b'
+scopes = ["prose", "legend"]
+severity = "error"
+message = 'write "GENE2"'
+source = "decision of 2026-05-01"
+
+[[phrases]]
+id = "lab-words"
+severity = "warn"
+scopes = ["prose"]
+source = "lab style sheet"
+pairs = [["spiked in", "added"]]
+```
+
+A term has a regular expression (`pattern`), the scopes that it reads (`prose`, `legend`, `file` for the complete file with
+comments), a severity (`error`, `warn`, `info`), a message and a source. Optional keys: `also` (a second pattern that the
+same sentence must match), `kinds` and `files` (limit the rule to part kinds or files), `except_heading` (a section that
+the rule skips).
+
+## Markdown conventions
+
+- YAML front matter is skipped. Obsidian comments (`%% ... %%`), HTML comments, inline code, wikilinks, link targets and
+  block quotes are not checked.
+- The text from the first stop heading on (`References`, `Bibliography`, or your `[markdown] stop_headings`) is not checked.
+- In an abstract file with two or more horizontal rules (`---`), the abstract is the text between the first two.
+- `[X]`, `[... TBD ...]` and `*( ... )*` are open placeholders. They give a note and are left out of the other checks.
+- A legend is the first block of a legend file that starts with `**Fig. 1 | Title.**` (or `**Extended Data Fig. 1 |`,
+  `**Supplementary Fig. 1 |`) and ends at a blank line. Panel entries are bold letters: `**a**, Text.`
+
+## Field vocabulary
+
+A field dictionary holds the words that at least two papers of a set use. The linter warns on a word of the abstract, the
+main text or a legend that no dictionary holds. `[vocabulary] dictionaries` names the files; without it the check is off.
+
+```sh
+swlint vocabulary fetch papers/      # full text from PubMed Central for the [vocabulary] queries
+swlint vocabulary build papers/      # writes the dictionary "field"
+swlint vocabulary zotero ~/Zotero    # writes the dictionary "library" from the text that Zotero extracted from your PDFs
+swlint vocabulary count threshold cutoff    # papers that use each word
+swlint vocabulary llm work/          # rebuilds the excess-word table into [vocabulary] llm_table
+```
+
+## Calibration
+
+The sentence and paragraph limits of `base.toml` come from eight papers in Nature Methods, Nature Biotechnology, Nature
+Communications and Nature (PMC8733904, PMC9262714, PMC8926923, PMC13090125, PMC13368584, PMC10336130, PMC12216001,
+PMC11374699). To measure another set, download the JATS full text from Europe PMC
+(`https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/fullTextXML`) as `PMC*.xml` into one folder and run
+`swlint calibrate <folder>`. Put the measured ranges into `[limit.*]` and `[reference.part.*]` of your `swlint.toml`.
+
+## Checks of your own
+
+`main` and `collect` take extensions: checks that the package does not hold, for example the text of figure files.
+
+```python
+import sys
+from scientific_writing_linter import Extension, Finding, Legend, Project, Text, main
+
+def check(project: Project, scopes: set[str], legends: list[Legend]) -> tuple[list[Finding], list[Text]]:
+    return [Finding(x.path, x.line, "warn", "my-rule", "message") for x in legends if "TODO" in x.text], []
+
+sys.exit(main(extensions=[Extension(("legend",), check)]))
+```
+
+An extension can name a scope of its own (`Extension(("canvas",), check)`); rules with that scope then apply to the texts
+that it passes to `term_findings`. The texts that it returns also go through the spelling and vocabulary checks.
+
+## Licence
+
+MIT. The excess-word table is derived from data under the MIT License; see `THIRD-PARTY.md`.
