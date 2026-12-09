@@ -18,7 +18,7 @@ value = '(?i)\bhere,?\s+we\b|\bin\s+this\s+(?:work|study|paper|article),?\s+we\b
 source = "Nature guide to authors, How to construct a Nature summary paragraph (2019): one sentence summarizing the main result, with the words 'here we show' or their equivalent; 8 of 8 published abstracts have one"
 
 [structure.abstract_problem_words]
-value = '(?i)\b(?:however|but|yet|although|despite|whereas|remains?|unknown|unclear|lack(?:s|ing)?|limit(?:s|ed|ation|ations)?|challeng\w+|difficult\w*|hard|cannot|fail(?:s|ed|ure)?|poorly|bottleneck|problem|hinder\w*|hamper\w*|impede\w*|preclud\w+|missing|scarce|few|rarely|only|must|needs?|needed|requires?)\b'
+value = '(?i)\b(?:however|but|yet|although|despite|whereas|remains?|unknown|unclear|lack(?:s|ing)?|limit(?:s|ed|ation|ations)?|challeng\w+|difficult\w*|hard|cannot|fail(?:s|ed|ure)?|poorly|bottleneck|problem|hinder\w*|hamper\w*|impede\w*|preclud\w+|missing|scarce|few|rarely|only|must|needs?|needed|requires?|not|no|false\s+(?:positives?|negatives?)|inaccurat\w+|errors?|los[est]\w*)\b'
 source = "Nature guide to authors, How to construct a Nature summary paragraph (2019): one sentence clearly stating the general problem, before the main result; 8 of 8 published abstracts have one of these words there"
 
 [limit.abstract_sentences_before_result]
