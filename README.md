@@ -30,6 +30,7 @@ swlint abstract.md results.md --profile nature
 swlint draft.md --slop                  # only the marks of language-model text
 swlint draft.md --select 'ai-*' sentence-length
 swlint draft.md --errors                # hide warnings and notes
+swlint draft.md --json                  # the findings as one JSON object, each with its matched text
 ```
 
 With a `swlint.toml` in the manuscript folder (or a folder above the working directory), run `swlint` with no argument.

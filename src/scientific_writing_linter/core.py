@@ -34,6 +34,7 @@ class Finding:
     rule: str
     message: str
     excerpt: str = ""
+    match: str = ""
 
 
 @dataclass(frozen=True)
@@ -169,13 +170,13 @@ def term_findings(rules: Rules, scope: str, text: str, path: str, line: int | No
             if (term.also and not term.also.search(sentence)) or (term.unless and term.unless.search(sentence)):
                 continue
             yield Finding(path, line_at(line, text, m.start()), term.severity, term.id,
-                          f"{term.message} ({term.source})", excerpt(text, m.start(), m.end()))
+                          f"{term.message} ({term.source})", excerpt(text, m.start(), m.end()), m.group())
     for group in rules.phrases:
         if scope in group.scopes:
             for m in group.pattern.finditer(text):
                 yield Finding(path, line_at(line, text, m.start()), group.severity, group.id,
                               f'"{m.group().lower()}": {group.replacement[m.group().lower()]} ({group.source})',
-                              excerpt(text, m.start(), m.end()))
+                              excerpt(text, m.start(), m.end()), m.group())
 
 
 def callouts(text: str) -> Iterator[Callout]:
@@ -203,4 +204,4 @@ def spelling_findings(rules: Rules, texts: Iterable[Text]) -> Iterator[Finding]:
         for t, m in minority:
             yield Finding(t.path, line_at(t.line, t.text, m.start()), "warn", "spelling-consistency",
                           f"the text is mostly {majority_name} ({max(map(len, hits))} against {len(minority)} words): "
-                          f"use one spelling ({family['source']})", excerpt(t.text, m.start(), m.end()))
+                          f"use one spelling ({family['source']})", excerpt(t.text, m.start(), m.end()), m.group())

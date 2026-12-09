@@ -81,7 +81,7 @@ def lint(project: Project, files: list[str], figures: Figures | None) -> Iterato
         texts = [blank(PLACEHOLDER, p.text) for p in parts if not p.is_heading]
         for p in parts:
             for m in PLACEHOLDER.finditer(p.text):
-                yield Finding(file, line_at(p.line, p.text, m.start()), "info", "placeholder", "open placeholder", m.group())
+                yield Finding(file, line_at(p.line, p.text, m.start()), "info", "placeholder", "open placeholder", m.group(), m.group())
             text = blank(PLACEHOLDER, p.text)
             yield from term_findings(rules, "prose", text, file, p.line, p.heading, kind)
             if figures is not None:

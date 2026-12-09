@@ -4,6 +4,7 @@
     swlint prose results.md                 # one scope, one part
     swlint legend fig2                      # one legend
     swlint --slop                           # only the marks of language-model text
+    swlint --json                           # the findings as one JSON object, for other programs
     swlint draft.md --profile nature        # without swlint.toml: each file is one part
     swlint vocabulary --help                # field dictionaries
     swlint calibrate <folder>               # sentence profile of published papers (JATS XML)
@@ -14,11 +15,12 @@ rules/base.toml, the profiles and swlint.toml. Exit status 1 when an error is fo
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from collections import Counter
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from fnmatch import fnmatchcase
 from pathlib import Path
 
@@ -101,6 +103,7 @@ def main(argv: Sequence[str] | None = None, extensions: Sequence[Extension] = ()
     parser.add_argument("--errors", action="store_true", help="show errors only")
     parser.add_argument("--select", nargs="+", metavar="PATTERN", help="keep only the rules that match, for example 'ai-*'")
     parser.add_argument("--slop", action="store_true", help=f"keep only the marks of language-model text: {' '.join(SLOP)}")
+    parser.add_argument("--json", action="store_true", help="print the findings as one JSON object, each with its matched text")
     parser.add_argument("--config", type=Path, help=f"path of {CONFIG}; default: this folder or the nearest one above it")
     parser.add_argument("--profile", action="append", default=[], help=f"rule profile for files without {CONFIG}: nature")
     args = parser.parse_args(arguments)
@@ -124,6 +127,10 @@ def main(argv: Sequence[str] | None = None, extensions: Sequence[Extension] = ()
     if patterns := (*(args.select or ()), *(SLOP if args.slop else ())):
         findings = [f for f in findings if any(fnmatchcase(f.rule, pattern) for pattern in patterns)]
     shown = [f for f in findings if f.severity == "error" or not args.errors]
+    if args.json:
+        print(json.dumps({"findings": [asdict(f) for f in sorted(shown, key=lambda f: (f.path, f.line or 0, RANK[f.severity], f.rule))]},
+                         ensure_ascii=False))
+        return 1 if any(f.severity == "error" for f in findings) else 0
     for f in sorted(shown, key=lambda f: (f.path, f.line or 0, RANK[f.severity], f.rule)):
         where = os.path.relpath(project.root / f.path, Path.cwd()) + (f":{f.line}" if f.line else "")
         tail = f"  «{f.excerpt}»" if f.excerpt else ""

@@ -225,10 +225,10 @@ def findings(project: Project, texts: Iterable[Text]) -> Iterator[Finding]:
         where, shown = line_at(t.line, t.text, m.start()), excerpt(t.text, m.start(), m.end())
         if papers:
             yield Finding(path, where, "info", "rare-word", f'"{word}" ({count}×): {papers} of {total} papers use it, fewer than '
-                          f"{rare_share:.0%} ({rare_source})", shown)
+                          f"{rare_share:.0%} ({rare_source})", shown, m.group())
         else:
             yield Finding(path, where, "warn", "field-vocabulary", f'"{word}" ({count}×): fewer than {MIN_PAPERS} of {sizes} use '
-                          "it. Use the word of the field, or add it to [vocabulary] accepted in swlint.toml", shown)
+                          "it. Use the word of the field, or add it to [vocabulary] accepted in swlint.toml", shown, m.group())
 
 
 def llm_findings(project: Project, texts: Iterable[Text]) -> Iterator[Finding]:
@@ -252,7 +252,7 @@ def llm_findings(project: Project, texts: Iterable[Text]) -> Iterator[Finding]:
         yield Finding(path, line_at(t.line, t.text, m.start()), "warn" if ratios[word] >= warn_ratio else "info", "llm-vocabulary",
                       f'"{word}" ({count}×): {ratios[word]:.1f} times its expected frequency in the PubMed abstracts of 2024, a '
                       f"mark of text from a language model{usage}. Use a plain word, or add it to [llm_vocabulary] accepted in "
-                      f"swlint.toml ({source})", excerpt(t.text, m.start(), m.end()))
+                      f"swlint.toml ({source})", excerpt(t.text, m.start(), m.end()), m.group())
 
 
 COMMANDS = {"fetch": fetch, "build": build, "zotero": zotero, "llm": llm}
