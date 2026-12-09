@@ -45,6 +45,7 @@ class Term:
     message: str
     source: str
     also: re.Pattern[str] | None
+    unless: re.Pattern[str] | None
     files: frozenset[str]
     kinds: frozenset[str]
     except_heading: str
@@ -117,7 +118,8 @@ def compile_rules(layers: Iterable[Table]) -> Rules:
         table = merge(table, layer)
     disabled = frozenset(table.get("disable", ()))
     terms = tuple(Term(t["id"], re.compile(t["pattern"]), frozenset(t["scopes"]), t["severity"], t["message"], t["source"],
-                       re.compile(t["also"]) if "also" in t else None, frozenset(t.get("files", ())),
+                       re.compile(t["also"]) if "also" in t else None,
+                       re.compile(t["unless"]) if "unless" in t else None, frozenset(t.get("files", ())),
                        frozenset(t.get("kinds", ())), t.get("except_heading", ""))
                   for t in table.get("term", ()) if t["id"] not in disabled)
     phrases = tuple(PhraseGroup(
@@ -163,7 +165,8 @@ def term_findings(rules: Rules, scope: str, text: str, path: str, line: int | No
         if term.except_heading and term.except_heading == heading:
             continue
         for m in term.pattern.finditer(text):
-            if term.also and not term.also.search(sentence_at(text, m.start())):
+            sentence = sentence_at(text, m.start()) if term.also or term.unless else ""
+            if (term.also and not term.also.search(sentence)) or (term.unless and term.unless.search(sentence)):
                 continue
             yield Finding(path, line_at(line, text, m.start()), term.severity, term.id,
                           f"{term.message} ({term.source})", excerpt(text, m.start(), m.end()))

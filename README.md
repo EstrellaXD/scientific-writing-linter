@@ -56,8 +56,10 @@ examples/draft.md:7: warn [ai-false-contrast] contrast with a claim that nobody 
 |---|---|
 | Sentences and paragraphs | sentence length, clause joints, hedges in one sentence, repeated openers, paragraph length, numbers in one paragraph, median sentence length against published papers |
 | Wording | wordy phrases, nominalisations, empty openers, complex words, redundant pairs, intensifiers, promotional words, expletive openers, stacked hedges, vague modifiers |
+| Precision of claims | vague words (`vague-*`, `bare-this`), judgements without a number, author beliefs, priority claims, categorical claims, a problem out of proportion to the result, an unposed gap, own work that starts inside a paragraph of the Introduction, "significant" without a statistic, qualified significance ("trend toward", "marginally significant") |
+| Register | informal words, direct questions, informal connectors, two-word negatives, "over" for "more than", "less" for "fewer" |
 | Typography | en dash in numeric ranges, units, thousands, percent sign, statistic symbols, code notation of powers of ten, one spelling (British or American, -ise or -ize) |
-| Structure | lists in the body, one-paragraph abstract without citations, word limits, figure callouts in sequence, callouts against the legends |
+| Structure | lists in the body, one-paragraph abstract without citations, the order of the abstract (field, problem, "here we show", meaning; profile `nature`), word limits, figure callouts in sequence, callouts against the legends |
 | Legends | length, title, sentence length, panel order, undefined abbreviations, abbreviations with two definitions, statistics (named test, sidedness, exact *n* and *P*, error bars) |
 | Language-model text | stock phrases and constructions (`ai-*`), chatbot residue (assistant phrases, citation tokens, tracking links, template placeholders), words in excess use since 2023 (`llm-vocabulary`), transition adverbs as sentence openers, em dashes |
 | Field vocabulary | words that no paper of your field dictionary uses (`field-vocabulary`), words that few papers use (`rare-word`) |
@@ -127,7 +129,7 @@ pairs = [["spiked in", "added"]]
 
 A term has a regular expression (`pattern`), the scopes that it reads (`prose`, `legend`, `file` for the complete file with
 comments), a severity (`error`, `warn`, `info`), a message and a source. Optional keys: `also` (a second pattern that the
-same sentence must match), `kinds` and `files` (limit the rule to part kinds or files), `except_heading` (a section that
+same sentence must match), `unless` (a pattern that the same sentence must not match), `kinds` and `files` (limit the rule to part kinds or files), `except_heading` (a section that
 the rule skips).
 
 ## Markdown conventions

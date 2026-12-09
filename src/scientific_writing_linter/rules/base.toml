@@ -20,6 +20,14 @@ source = ""
 value = []
 source = ""
 
+[structure.abstract_result_sentence]
+value = ""
+source = ""
+
+[structure.abstract_problem_words]
+value = ""
+source = ""
+
 [reference]
 source = "8 papers in Nature Methods, Nature Biotechnology, Nature Communications and Nature, measured with the calibrate command, 2026-12-07"
 
@@ -156,7 +164,7 @@ variants = [
 id = "wordy-phrase"
 severity = "warn"
 scopes = ["prose", "legend"]
-source = "Duke Scientific Writing Resource, lesson 3; USC writing guide, concise writing; Sainani, Writing in the Sciences"
+source = "Duke Scientific Writing Resource, lesson 3; USC writing guide, concise writing; Sainani, Writing in the Sciences; Middlebury College, Write Like a Scientist: conciseness; ACS Guide to Scholarly Communication (ACS Axial 2021): standards of scientific writing"
 pairs = [
     ["a large majority of", "most"],
     ["a majority of", "most"],
@@ -183,6 +191,20 @@ pairs = [
     ["less frequently occurring", "rare"],
     ["all three of the", "the three"],
     ["small in size", "small"],
+    ["a very large number of", "many"],
+    ["taking into account", "considering"],
+    ["there is no doubt that", "delete"],
+    ["there is the possibility that", "possibly"],
+    ["despite the fact that", "although"],
+    ["by means of", "by"],
+    ["if it is assumed that", "if"],
+    ["reported in the literature", "reported"],
+    ["both of the two", "the two"],
+    ["in excess of", "more than"],
+    ["take advantage of", "use"],
+    ["takes advantage of", "uses"],
+    ["took advantage of", "used"],
+    ["taking advantage of", "using"],
 ]
 
 [[phrases]]
@@ -208,7 +230,7 @@ pairs = [
 id = "empty-opener"
 severity = "warn"
 scopes = ["prose", "legend"]
-source = "Duke Scientific Writing Resource, lesson 3: ineffectual phrases"
+source = "Duke Scientific Writing Resource, lesson 3: ineffectual phrases; Middlebury College, Write Like a Scientist: empty transitional phrases"
 pairs = [
     ["note that", "state the point"],
     ["it should be noted that", "state the point"],
@@ -219,13 +241,24 @@ pairs = [
     ["it is well known that", "state the point, with a citation"],
     ["as it has been shown", "state the point, with a citation"],
     ["so-called", "the term itself"],
+    ["it is interesting to note that", "state the point"],
+    ["it is clear that", "delete"],
+    ["it may be said that", "state the point"],
+    ["it was discovered that", "state the finding, with a citation"],
+    ["it was demonstrated that", "state the finding, with a citation"],
+    ["it has been found that", "state the finding, with a citation"],
+    ["it has long been known that", "state the point, with a citation"],
+    ["it has been long known that", "state the point, with a citation"],
+    ["as shown in previous studies", "state the finding, with a citation"],
+    ["as already stated", "delete"],
+    ["in conclusion", "delete: state the conclusion"],
 ]
 
 [[phrases]]
 id = "complex-word"
 severity = "warn"
 scopes = ["prose", "legend"]
-source = "Duke Scientific Writing Resource, lesson 3: overused complex words; Huber group writing tips"
+source = "Duke Scientific Writing Resource, lesson 3: overused complex words; Huber group writing tips; Duke Scientific Writing Resource, overused words"
 pairs = [
     ["utilize", "use"],
     ["utilizes", "uses"],
@@ -239,6 +272,20 @@ pairs = [
     ["leverage", "use"],
     ["leverages", "uses"],
     ["leveraging", "using"],
+    ["utilizing", "using"],
+    ["utilises", "uses"],
+    ["utilising", "using"],
+    ["utilisation", "use"],
+    ["elucidates", "explains, shows"],
+    ["elucidating", "explaining, showing"],
+    ["methodologies", "methods"],
+    ["putative", "delete, or name the evidence"],
+    ["etiology", "cause"],
+    ["aetiology", "cause"],
+    ["employ", "use"],
+    ["employs", "uses"],
+    ["employed", "used"],
+    ["employing", "using"],
 ]
 
 [[phrases]]
@@ -265,7 +312,7 @@ pairs = [
 id = "intensifier"
 severity = "warn"
 scopes = ["prose", "legend"]
-source = "Duke Scientific Writing Resource, lesson 3: intensifiers and demeaning adverbs; Sainani: needless adverbs"
+source = "Duke Scientific Writing Resource, lesson 3: intensifiers and demeaning adverbs; Sainani: needless adverbs; Middlebury College, Write Like a Scientist: often-unnecessary adverbs"
 pairs = [
     ["very", "the measured value"],
     ["extremely", "the measured value"],
@@ -281,6 +328,11 @@ pairs = [
     ["strikingly", "state the result"],
     ["remarkably", "state the result"],
     ["surprisingly", "state the result"],
+    ["highly", "the measured value"],
+    ["truly", "delete"],
+    ["actually", "delete"],
+    ["fortunately", "delete"],
+    ["unfortunately", "delete"],
 ]
 
 [[phrases]]
@@ -335,6 +387,39 @@ pairs = [
     ["unleashes", "releases"],
     ["spearhead", "lead"],
     ["spearheaded", "led"],
+]
+
+[[phrases]]
+id = "informal-word"
+severity = "warn"
+scopes = ["prose", "legend"]
+source = "KTH Guide to scientific writing (2025), neutral-to-formal register; ACS Guide to Scholarly Communication (ACS Axial 2021): avoid slang and abbreviations"
+pairs = [
+    ["a lot of", "many, much, or the count"],
+    ["lots of", "many, much, or the count"],
+    ["plenty of", "many, much, or the count"],
+    ["loads of", "many, much, or the count"],
+    ["and so on", "name the items, or start the list with 'such as'"],
+    ["etc", "name the items, or start the list with 'such as'"],
+    ["in the lab", "in the laboratory"],
+]
+
+[[phrases]]
+id = "vague-word"
+severity = "warn"
+scopes = ["prose", "legend"]
+source = "A. Raj, Words to avoid when writing; Reasoned Writing, specific word choice: replace 'various' with the attributes of the group or the specific referents"
+pairs = [
+    ["interplay", "describe the interaction"],
+    ["modulate", "change, or the direction: increase, decrease"],
+    ["modulates", "changes, or the direction: increases, decreases"],
+    ["modulated", "changed, or the direction: increased, decreased"],
+    ["modulating", "changing, or the direction"],
+    ["modulation", "change, or the direction: increase, decrease"],
+    ["various", "name the items or give the count"],
+    ["a variety of", "name the items or give the count"],
+    ["a wide variety of", "name the items or give the count"],
+    ["a plethora of", "name the items or give the count"],
 ]
 
 [[term]]
@@ -404,15 +489,15 @@ source = "usage of published legends: 88 with spaces, 4 without (author manuscri
 
 [[term]]
 id = "promotional-word"
-pattern = '(?i)\b(novel|powerful|state-of-the-art|cutting-edge|unprecedented|revolutionar\w+|groundbreaking|seamless\w*|game-chang\w+|breakthrough|best-in-class|superior)\b'
+pattern = '(?i)\b(novel|powerful|state-of-the-art|cutting-edge|unprecedented|revolutionar\w+|groundbreaking|seamless\w*|game-chang\w+|breakthrough|best-in-class|superior|innovative|inventive|transformative|exciting|intriguing|fascinating|interesting|amazing|astonishing|excellent|phenomenal|spectacular|inspiring|remarkable|enormous|promising|encouraging)\b'
 scopes = ["prose", "legend"]
 severity = "warn"
 message = 'promotional word: state the measured fact'
-source = "Springer Nature, six ways to improve your writing"
+source = "Springer Nature, six ways to improve your writing; Vinkers et al., BMJ 2015;351:h6467: abstracts with one of 25 positive words rose from 2.0% to 17.5% between 1974-80 and 2014; Duke Scientific Writing Resource, lesson 3: let the audience deem how innovative or powerful your ideas are"
 
 [[term]]
 id = "nominalisation-verb"
-pattern = '(?i)\b(?:perform(?:s|ed|ing)?|conduct(?:s|ed)?|carr(?:y|ied) out|ma(?:ke|kes|de|king)|undert(?:ake|ook))\s+(?:an?|the)\s+(?:\w+\s+)?(?:analysis|comparison|investigation|evaluation|examination|assessment|determination|estimation|quantification|optimi[sz]ation|identification|characteri[sz]ation|calculation|measurement|selection)\b'
+pattern = '(?i)\b(?:perform(?:s|ed|ing)?|conduct(?:s|ed)?|carr(?:y|ied) out|d(?:o|oes|id)|ma(?:ke|kes|de|king)|undert(?:ake|ook))\s+(?:an?|the)\s+(?:\w+\s+)?(?:analysis|comparison|investigation|evaluation|examination|assessment|determination|estimation|quantification|optimi[sz]ation|identification|characteri[sz]ation|calculation|measurement|selection)\b'
 scopes = ["prose", "legend"]
 severity = "warn"
 message = 'put the action in the verb: "analysed", not "performed an analysis of"'
@@ -497,6 +582,237 @@ scopes = ["prose", "legend"]
 severity = "info"
 message = 'check that the pairing is needed: "respectively" makes the reader map two lists'
 source = "Duke Scientific Writing Resource, lesson 3: ineffectual phrases"
+
+[[term]]
+id = "bare-this"
+pattern = '(?:^|(?<=[.!?]\s))(?:This|These|That|Those)\s+(?:is|are|was|were|has|have|had|can|could|may|might|will|would|should|suggests?|suggested|indicates?|indicated|shows?|showed|demonstrates?|demonstrated|implies|implied|means|meant|allows?|allowed|enables?|enabled|results?\s+in|resulted\s+in|leads?|led|makes?|made|provides?|provided|reflects?|reflected|explains?|explained|confirms?|confirmed|raises?|raised|supports?|supported)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'name the noun after "This": "This difference suggests"'
+source = "A. Raj, Words to avoid when writing: a bare 'this' has an ambiguous referent; some journal style guides disallow it. 8 published papers (81,837 words) have 49 such sentences"
+
+[[term]]
+id = "it-is-noun-that"
+pattern = '(?:^|(?<=[.!?]\s))(?:It|This)\s+(?:is|was)\s+(?:an?|the)\s+(?:[\w-]+\s+){1,3}(?:that|which)\s+(?:is|was|are|were|has|have|can|must|may)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'make the noun the subject: "This procedure is often used", not "It is a procedure that is often used"'
+source = "ACS Guide to Scholarly Communication (ACS Axial 2021): avoid redundant sentence structures such as 'it is', 'there are' and 'this is'"
+
+[[term]]
+id = "vague-insight"
+pattern = '(?i)\b(?:provid(?:e|es|ed|ing)|offer(?:s|ed|ing)?|gain(?:s|ed|ing)?|yield(?:s|ed|ing)?|giv(?:e|es|ing)|gave)\s+(?:[\w-]+\s+){0,2}insights?\b|\binsights?\s+into\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'state the insight: what was learned'
+source = "A. Raj, Words to avoid when writing: 'What is the insight?'"
+
+[[term]]
+id = "vague-level"
+pattern = '(?i)\bat\s+the\s+level\s+of\b|\bat\s+(?:the|a)\s+(?:single[-\s]cell|molecular|cellular|transcriptional|genomic|systems?|population|tissue|organism(?:al)?|global)\s+level\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'say what was measured in place of "at the ... level", or delete the phrase'
+source = "A. Raj, Words to avoid when writing: 'at the level of' allows non-specific writing and can often be cut"
+
+[[term]]
+id = "vague-link"
+pattern = '(?i)\b(?:is|are|was|were|been|be)\s+(?:closely\s+|tightly\s+|strongly\s+|directly\s+|intimately\s+)?linked\s+(?:to|with)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+kinds = ["abstract", "introduction", "results", "discussion"]
+message = 'name the relation: "increases", "requires", "binds"'
+source = "A. Raj, Words to avoid when writing: 'coupled' and 'linked' are often vague-speak for 'affects'"
+
+[[term]]
+id = "vague-studies"
+pattern = '(?i)\b(?:previous|prior|earlier|recent|several|many|numerous|other|multiple)\s+(?:studies|research|work|reports|investigations)\s+(?:ha(?:s|ve)\s+)?(?:shown|shows?|showed|suggest(?:s|ed)?|demonstrat(?:e|es|ed)|report(?:s|ed)?|indicat(?:e|es|ed)|found|established|reveal(?:s|ed)?)\b'
+scopes = ["prose"]
+severity = "warn"
+message = 'state the finding and cite it: the phrase says nothing about the studies'
+source = "Reasoned Writing, specific word choice: removing phrases like 'Previous research has shown' clarifies the text; A. Raj, Words to avoid when writing: 'studies' is vague"
+
+[[term]]
+id = "vague-factors"
+pattern = '(?i)\b(?:several|various|many|multiple|numerous|different|other|additional|certain|important|key)\s+(?:factors|aspects|considerations|issues)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'name the factors: a vague noun cannot stand alone'
+source = "Reasoned Writing, specific word choice: nouns like 'factor' and 'aspect' are not specific enough to act alone"
+
+[[term]]
+id = "purpose-placeholder"
+pattern = '(?:^|(?<=[.!?]\s))To\s+(?:better\s+|further\s+)?(?:understand|investigate|examine|study|explore|dissect|assess)\b'
+scopes = ["prose"]
+severity = "info"
+message = 'state the question: "We asked whether ..."'
+source = "A. Raj, Words to avoid when writing: 'understand' and 'examine' are often placeholders for the question that is asked"
+
+[[term]]
+id = "unposed-question"
+pattern = '(?i)\b(?:remains?|is|are|was|were)\s+(?:still\s+|largely\s+|currently\s+|as\s+yet\s+)?(?:unclear|elusive|poorly\s+understood|incompletely\s+understood|not\s+(?:well|fully)\s+understood|to\s+be\s+elucidated)\b'
+scopes = ["prose"]
+severity = "warn"
+message = 'name the precise gap that the paper closes: pose the question or state the candidate answers'
+source = "A. Raj, Words to avoid when writing: 'unclear' more often points to the existence of a question than poses one; E. H. Sargent, 10 tips on how we write papers, Matter 5, 3562 (2022), tip 6: if the problem is 'incompletely understood', it must be completely understood by the end of the paper"
+
+[[term]]
+id = "author-belief"
+pattern = '(?i)\bwe\s+(?:\w+ly\s+)?(?:believe|feel|think|want(?:ed)?|hope|wish(?:ed)?)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'state the evidence or the question, not the belief or the wish'
+source = "Reasoned Writing, specific word choice: there is seldom good reason to use terms such as 'want' or 'believe'"
+
+[[term]]
+id = "judgement-word"
+pattern = '(?i)\b(?:better(?!\s+understand)|worse|good|poor(?:ly|er)?(?!\s+understood)|beneficial|detrimental)\b'
+unless = '\d'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'judgement without a number: give the two values or the difference'
+source = "Reasoned Writing, specific word choice: avoid 'better', 'worse', 'good', 'poor', 'beneficial', 'detrimental'; use quantitative comparisons"
+
+[[term]]
+id = "absolute-claim"
+pattern = '(?i)\b(?:always|never|everyone|no\s+one)\b'
+scopes = ["prose", "legend"]
+severity = "info"
+message = 'categorical claim: check that the evidence covers every case, or give the count'
+source = "Reasoned Writing, specific word choice: avoid 'all', 'none', 'always', 'never' and their variants"
+
+[[term]]
+id = "robust-unqualified"
+pattern = '(?i)\brobust(?:ly|ness)?\b(?!\s+(?:to|against|(?:\w+\s+)?(?:regression|estimat\w+|statistics?|fit\w*|scal\w+|z-score)))'
+scopes = ["prose", "legend"]
+severity = "info"
+message = 'say robust to what, and give the measured variation'
+source = "Vinkers et al., BMJ 2015;351:h6467: 'robust', 'novel', 'innovative' and 'unprecedented' rose 2,500% to 15,000% in PubMed abstracts between 1974 and 2014"
+
+[[term]]
+id = "priority-claim"
+pattern = '(?i)\bfor\s+the\s+first\s+time\b|\bto\s+(?:the\s+best\s+of\s+)?our\s+knowledge\b|\bthe\s+first\s+to\s+\w+|\b(?:is|are|was|were|as|represents?|provides?|presents?|report)\s+the\s+first\s+(?:(?!(?:of|in|to|for|step|stage|time)\b)[\w-]+\s+){0,2}(?:report|demonstration|description|evidence|example|method|tool|study|approach|platform|software|algorithm|pipeline)\b|\bha(?:s|ve)\s+(?:never|not\s+yet|not\s+previously|not)\s+been\s+(?:reported|described|shown|demonstrated|achieved)\b|\bfirst-(?:in-class|of-its-kind|ever)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'priority claim: state how the result differs from the cited work'
+source = "Nature Human Behaviour editorial (s41562-021-01068-x): authors remove novelty and priority claims as a condition of acceptance"
+
+[[term]]
+id = "significance-qualifier"
+pattern = '(?i)\b(?:trend(?:s|ed|ing)?|tend(?:s|ed|ency)?|lean(?:s|ed|ing)?|head(?:ed|ing)|verg(?:es|ed|ing))\s+(?:towards?|to|on)\s+(?:statistical\s+)?significance\b|\bapproach(?:es|ed|ing)?\s+(?:statistical\s+)?significance\b|\b(?:marginal(?:ly)?|borderline|almost|nearly|near|barely|weakly|slightly|possibly|probably|practically|virtually|not\s+quite|somewhat|fairly|moderately|modestly|mildly|partially|partly)[\s-]+(?:statistically\s+)?significan(?:t|ce)\b|\bclose\s+to\s+(?:being\s+)?(?:statistical(?:ly)?\s+)?significan(?:t|ce)\b|\bshort\s+of\s+(?:statistical\s+)?significance\b|\b(?:narrowly|just)\s+miss(?:ed|ing)\s+(?:statistical\s+)?significance\b|\bdid\s+not\s+quite\s+(?:reach|achieve)\b|\bon\s+the\s+(?:verge|brink|edge|border|borderline|cusp)\s+of\s+(?:statistical\s+)?significance\b|\bat\s+the\s+(?:margin|limit)\s+of\s+(?:statistical\s+)?significance\b|\b(?:hint|suggestive)\s+of\s+(?:statistical\s+)?significance\b|\bnon-?significant\s+trend\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'a result is significant or it is not: report the effect size and its confidence interval'
+source = "M. Hankins, Still not significant (2013): phrases from published articles for results above the threshold; results are either significant or not and cannot be qualified"
+
+[[term]]
+id = "trend-toward"
+pattern = '(?i)\btrend(?:s|ed|ing)?\s+towards?\b|\btendency\s+towards?\b'
+also = '(?i)\*?\bP\*?\s*[=>]'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'a "trend toward" with a *P* value: state the effect size and say whether the test passed'
+source = "M. Hankins, Still not significant (2013): there is no 'trend', in any direction, and nowhere for the trend to be 'towards'"
+
+[[term]]
+id = "significant-no-statistic"
+pattern = '(?i)(?<!statistically )(?<!clinically )(?<!biologically )(?<!not )(?<!non-)\bsignifican(?:t|tly|ce)\b'
+unless = '(?i)\*?\b[Pq]\*?\s*[=<>≤]|\bFDR\b|\bstatistic|\btests?\b|\bANOVA\b|confidence\s+interval|\bCI\b|\bsignificance\s+(?:level|threshold|cut-?off)'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = '"significant" without a statistic in the sentence: give the test and *P*, or write "large", "important" or the value'
+source = "AMA Style Insider, Significant and significance (2013): choose another word or add a modifier that removes the ambiguity; Middlebury College, Write Like a Scientist: 'significantly' only for a statistical analysis"
+
+[[term]]
+id = "over-number"
+pattern = '(?i)\bover\s+\d[\d,.]*(?![\d,.])(?![–-]\d)(?![\s-]*(?:h|hr|hrs|hours?|min|mins|minutes?|s|sec|seconds?|d|days?|weeks?|months?|years?|yr|cycles?|generations?|passages?)\b)'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'write "more than" with a number'
+source = "ACS Guide to Scholarly Communication (ACS Axial 2021): use the more accurate terms 'greater than' or 'more than'"
+
+[[term]]
+id = "less-count"
+pattern = '(?i)\bless\s+(?:samples|features|compounds|peaks|cells|mice|animals|files|replicates|experiments|genes|proteins|metabolites|patients|steps|parameters|ions|points|scans|spectra|false\s+positives)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'write "fewer" for a count'
+source = "ACS Guide to Scholarly Communication (ACS Axial 2021): use 'fewer' to refer to number; use 'less' to refer to quantity"
+
+[[term]]
+id = "insure"
+pattern = '(?i)\binsur(?:e[sd]?|ing)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'write "ensure" for "make certain"'
+source = "ACS Guide to Scholarly Communication (ACS Axial 2021): to assure is to affirm; to ensure is to make certain; to insure is to indemnify"
+
+[[term]]
+id = "based-on-opener"
+pattern = '(?:^|(?<=[.!?]\s))Based\s+on\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'write "On the basis of" when the phrase modifies the verb'
+source = "ACS Guide to Scholarly Communication (ACS Axial 2021): 'based on' modifies a noun; 'on the basis of' modifies a verb"
+
+[[term]]
+id = "on-the-other-hand"
+pattern = '(?i)\bon\s+the\s+other\s+hand\b'
+unless = '(?i)\bon\s+(?:the\s+)?one\s+hand\b'
+scopes = ["prose", "legend"]
+severity = "info"
+message = 'use "on the other hand" only after "on the one hand"; otherwise write "in contrast"'
+source = "ACS Guide to Scholarly Communication (ACS Axial 2021)"
+
+[[term]]
+id = "direct-question"
+pattern = '\?(?=\s|$|["”)])'
+scopes = ["prose"]
+severity = "warn"
+message = 'write an indirect question in running text: "It is not known why ..."'
+source = "KTH Guide to scientific writing (2025): in running text, direct questions should be avoided"
+
+[[term]]
+id = "informal-connector"
+pattern = '(?:^|(?<=[.!?]\s))Besides,|\bas\s+well(?=[.;])'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'write "also" or "moreover"'
+source = "KTH Guide to scientific writing (2025): avoid 'besides' and 'as well' when you mean 'also' or 'furthermore'"
+
+[[term]]
+id = "two-word-negative"
+pattern = '''(?i)\b(?:not|n[’']t)\s+(?:many|much|sufficient)\b'''
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'one negating word: "few", "little", "insufficient"'
+source = "KTH Guide to scientific writing (2025): express the negative with one word, such as no, few and little"
+
+[[term]]
+id = "ordinal-opener"
+pattern = '(?:^|(?<=[.!?]\s))(?:First|Firstly|Second|Secondly|Third|Thirdly|Next|Then|Finally|Lastly),'
+scopes = ["prose"]
+severity = "info"
+message = 'ordinal opener: the order of the sentences gives the order of the events'
+source = "Middlebury College, Write Like a Scientist: avoid ordinal language in a journal article. 8 published papers (81,837 words) have 79 such openers, so this is a note"
+
+[[term]]
+id = "own-work-paragraph"
+pattern = '(?<=[.!?]\s)(?:Here,?\s+we|In\s+this\s+(?:work|study|paper|article|report),?\s+we|We\s+(?:here|now)\s+(?:report|present|describe|introduce|show))\b'
+scopes = ["prose"]
+kinds = ["introduction"]
+severity = "warn"
+message = 'start a new paragraph where your own work begins'
+source = "E. H. Sargent, 10 tips on how we write papers, Matter 5, 3562 (2022), tip 5: transition clearly, with a fresh new paragraph, to your new effort"
+
+[[term]]
+id = "outsized-problem"
+pattern = '(?i)\b(?:(?:a|the)\s+leading\s+cause\s+of|one\s+of\s+the\s+(?:most|greatest|biggest|largest|major|main)\s+(?:[\w-]+\s+){0,2}(?:challenges|problems|threats|burdens|bottlenecks|obstacles)|grand\s+challenges?|global\s+(?:burden|challenge|crisis|problem|threat)|(?:millions|billions)\s+of\s+(?:people|patients|lives|deaths))\b'
+scopes = ["prose"]
+kinds = ["abstract", "introduction"]
+severity = "warn"
+message = 'the problem must be in proportion to the result: name the specific problem that this paper solves'
+source = "E. H. Sargent, 10 tips on how we write papers, Matter 5, 3562 (2022), tip 6: the harm and the cure should be commensurable and precisely formulated"
 
 [[term]]
 id = "ai-significance"

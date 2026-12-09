@@ -13,6 +13,22 @@ source = "Nature formatting guide: the Methods section cannot contain figures or
 value = ["statistic", "reporting summary", "data availability", "code availability"]
 source = "Nature Biotechnology Methods requirements"
 
+[structure.abstract_result_sentence]
+value = '(?i)\bhere,?\s+we\b|\bin\s+this\s+(?:work|study|paper|article),?\s+we\b|\bwe\s+(?:here\s+)?(?:show|report|present|describe|introduce|develop|demonstrate)\b|\bthis\s+(?:work|study|paper|article)\s+(?:shows|reports|presents|describes|introduces)\b'
+source = "Nature guide to authors, How to construct a Nature summary paragraph (2019): one sentence summarizing the main result, with the words 'here we show' or their equivalent; 8 of 8 published abstracts have one"
+
+[structure.abstract_problem_words]
+value = '(?i)\b(?:however|but|yet|although|despite|whereas|remains?|unknown|unclear|lack(?:s|ing)?|limit(?:s|ed|ation|ations)?|challeng\w+|difficult\w*|hard|cannot|fail(?:s|ed|ure)?|poorly|bottleneck|problem|hinder\w*|hamper\w*|impede\w*|preclud\w+|missing|scarce|few|rarely|only|must|needs?|needed|requires?)\b'
+source = "Nature guide to authors, How to construct a Nature summary paragraph (2019): one sentence clearly stating the general problem, before the main result; 8 of 8 published abstracts have one of these words there"
+
+[limit.abstract_sentences_before_result]
+value = 1
+source = "Nature guide to authors, How to construct a Nature summary paragraph (2019): introduction, background and problem come before the main result, 4 to 6 sentences; 8 published abstracts have 1 to 5"
+
+[limit.abstract_sentences_after_result]
+value = 3
+source = "Nature guide to authors, How to construct a Nature summary paragraph (2019): 2 or 3 sentences explain the main result and 1 or 2 give the general context; 8 published abstracts have 3 to 8"
+
 [limit.abstract_words]
 value = 150
 source = "Nature Biotechnology Article: abstract up to 150 words, unreferenced"

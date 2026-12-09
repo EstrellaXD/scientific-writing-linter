@@ -132,6 +132,28 @@ def abstract(project: Project, file: str, texts: list[str], words: int) -> Itera
     if math.isfinite(per_number) and len(numbers) > words / per_number + 1:
         yield Finding(file, None, "warn", "abstract-numbers", f"{len(numbers)} numbers in {words} words: about one per "
                       f"{per_number:g} words ({density_source})", ", ".join(numbers))
+    result, result_source = project.rules.structure("abstract_result_sentence")
+    if result:
+        yield from summary_shape(project, file, style.split(text), result, result_source)
+
+
+def summary_shape(project: Project, file: str, parts: list[style.Sentence], result: str, source: str) -> Iterator[Finding]:
+    """Order of an abstract around the sentence that states the main result: field and problem before it, meaning after it."""
+    first = next((i for i, s in enumerate(parts) if re.search(result, s.text)), None)
+    if first is None:
+        yield Finding(file, None, "warn", "abstract-main-result", f"no sentence states the main result with 'here we show' or "
+                      f"an equivalent ({source})")
+        return
+    advice = {"before": "introduce the field and state the problem first", "after": "explain the result and give its context"}
+    for side, found in (("before", first), ("after", len(parts) - 1 - first)):
+        least, shape_source = project.rules.limit(f"abstract_sentences_{side}_result")
+        if math.isfinite(least) and found < least:
+            yield Finding(file, None, "warn", "abstract-shape", f"{found} sentence{'s' * (found != 1)} {side} the main-result "
+                          f"sentence, fewer than {least:g}: {advice[side]} ({shape_source})", parts[first].text[:70])
+    problem, problem_source = project.rules.structure("abstract_problem_words")
+    if problem and first and not any(re.search(problem, s.text) for s in parts[:first]):
+        yield Finding(file, None, "warn", "abstract-problem", f"no sentence before the main result states the problem "
+                      f"({problem_source})", parts[first - 1].text[:70])
 
 
 def coverage(cited: list[Cited], figures: Figures, main: list[str]) -> Iterator[Finding]:

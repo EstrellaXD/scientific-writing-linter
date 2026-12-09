@@ -1,6 +1,6 @@
 [project]
 name = "scientific-writing-linter"
-version = "0.1.0"
+version = "0.2.0"
 description = "Linter of scientific manuscripts in Markdown: prose, figure legends, field vocabulary and marks of language-model text"
 readme = "README.md"
 license = "MIT"
