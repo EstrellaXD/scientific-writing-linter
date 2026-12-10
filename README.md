@@ -4,18 +4,16 @@ A linter for scientific manuscripts written in Markdown. It checks the prose, th
 marks of text from a language model. Each rule and each limit names its source: a journal guide, a writing course, or a
 measurement on published papers.
 
-The package has no dependencies. It needs Python 3.12 or later.
+The linter is one command, `swlint`, written in Go. It needs no runtime. Versions to 0.2.2 were a Python package; the rule
+files and `swlint.toml` have the same format in both.
 
 ## Install
 
-```sh
-uv tool install git+https://github.com/EstrellaXD/scientific-writing-linter
-```
-
-To run it without an installation:
+Download the command for your system from the [releases](https://github.com/EstrellaXD/scientific-writing-linter/releases),
+or build it with Go:
 
 ```sh
-uvx --from git+https://github.com/EstrellaXD/scientific-writing-linter swlint draft.md
+go install github.com/EstrellaXD/scientific-writing-linter/cmd/swlint@latest
 ```
 
 ## Use
@@ -73,14 +71,16 @@ A word at 3 times its expected frequency gives a warning.
 
 The rules are TOML tables in three layers. A later layer adds entries, or replaces the entry with the same `id` or name.
 
-1. `rules/base.toml`: rules for scientific prose in general. Always active.
+1. `rules/base.toml`: rules for scientific prose in general. Always active. The command holds this file and the profiles.
 2. A profile. `rules/nature.toml` holds the formatting guide of the Nature journals, the Nature statistics checklist and the
    Article limits of Nature Biotechnology. Select it with `profiles = ["nature"]` or `--profile nature`.
-3. `swlint.toml`: the rules of your manuscript.
+3. `swlint.toml`: the rules of your manuscript, read at each run.
 
-A limit that no layer defines is not checked.
+A limit that no layer defines is not checked. A new word rule, phrase pair, limit or accepted word needs no code: add it to
+`swlint.toml`. `swlint_version` names the oldest version of the command that the file works with.
 
 ```toml
+swlint_version = "0.3.0"
 profiles = ["nature"]
 disable = ["em-dash", "respectively"]
 
@@ -133,6 +133,10 @@ comments), a severity (`error`, `warn`, `info`), a message and a source. Optiona
 same sentence must match), `unless` (a pattern that the same sentence must not match), `kinds` and `files` (limit the rule to part kinds or files), `except_heading` (a section that
 the rule skips).
 
+The patterns have the syntax of Python's `re` module, with lookbehind and lookahead. `\w` and `\b` count letters, all
+numbers (also ¹ and ½) and the underscore as word characters. A pattern that runs longer than 5 seconds on one text stops
+the run with an error.
+
 ## Markdown conventions
 
 - YAML front matter is skipped. Obsidian comments (`%% ... %%`), HTML comments, inline code, wikilinks, link targets and
@@ -148,12 +152,13 @@ the rule skips).
 A field dictionary holds the words that at least two papers of a set use. The linter warns on a word of the abstract, the
 main text or a legend that no dictionary holds. `[vocabulary] dictionaries` names the files; without it the check is off.
 
+The commands that build the dictionaries and the excess-word table are in the Python release 0.2.2 until they are written
+in Go. The dictionary files have the same format.
+
 ```sh
-swlint vocabulary fetch papers/      # full text from PubMed Central for the [vocabulary] queries
-swlint vocabulary build papers/      # writes the dictionary "field"
-swlint vocabulary zotero ~/Zotero    # writes the dictionary "library" from the text that Zotero extracted from your PDFs
-swlint vocabulary count threshold cutoff    # papers that use each word
-swlint vocabulary llm work/          # rebuilds the excess-word table into [vocabulary] llm_table
+uvx --from git+https://github.com/EstrellaXD/scientific-writing-linter@v0.2.2 swlint vocabulary fetch papers/   # full text from PubMed Central for the [vocabulary] queries
+uvx --from git+https://github.com/EstrellaXD/scientific-writing-linter@v0.2.2 swlint vocabulary build papers/   # writes the dictionary "field"
+uvx --from git+https://github.com/EstrellaXD/scientific-writing-linter@v0.2.2 swlint vocabulary zotero ~/Zotero # writes the dictionary "library" from the text that Zotero extracted from your PDFs
 ```
 
 ## Calibration
@@ -162,24 +167,31 @@ The sentence and paragraph limits of `base.toml` come from eight papers in Natur
 Communications and Nature (PMC8733904, PMC9262714, PMC8926923, PMC13090125, PMC13368584, PMC10336130, PMC12216001,
 PMC11374699). To measure another set, download the JATS full text from Europe PMC
 (`https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/fullTextXML`) as `PMC*.xml` into one folder and run
-`swlint calibrate <folder>`. Put the measured ranges into `[limit.*]` and `[reference.part.*]` of your `swlint.toml`.
+`swlint calibrate <folder>` of the Python release 0.2.2 (see above). Put the measured ranges into `[limit.*]` and `[reference.part.*]` of your `swlint.toml`.
 
 ## Checks of your own
 
-`main` and `collect` take extensions: checks that the package does not hold, for example the text of figure files.
+A Go program imports the package and gets the findings as values:
 
-```python
-import sys
-from scientific_writing_linter import Extension, Finding, Legend, Project, Text, main
+```go
+import swlint "github.com/EstrellaXD/scientific-writing-linter"
 
-def check(project: Project, scopes: set[str], legends: list[Legend]) -> tuple[list[Finding], list[Text]]:
-    return [Finding(x.path, x.line, "warn", "my-rule", "message") for x in legends if "TODO" in x.text], []
-
-sys.exit(main(extensions=[Extension(("legend",), check)]))
+project, err := swlint.Load("manuscript/swlint.toml")
+findings, err := project.Collect([]string{"prose"}, []string{"results.md"}, nil)
 ```
 
-An extension can name a scope of its own (`Extension(("canvas",), check)`); rules with that scope then apply to the texts
-that it passes to `term_findings`. The texts that it returns also go through the spelling and vocabulary checks.
+A program in another language runs the command. Three interfaces serve checks that the linter does not hold, for example
+of the text of figure files:
+
+```sh
+swlint export                      # JSON: the parts with their paragraphs, the legends and the merged rule table
+swlint terms canvas < texts.json   # the word rules of a scope on your texts: [{"path": "fig1.pdf", "line": null, "text": "..."}]
+swlint --extra extra.json          # joins your results to the report
+```
+
+`extra.json` holds `scopes` (the names of your scopes, which then are valid targets of the command line), `findings`
+(`path`, `line`, `severity`, `rule`, `message`, `excerpt`, `match`) and `texts` (`path`, `line`, `text`). The texts also go
+through the spelling and vocabulary checks. A rule of `swlint.toml` can name your scope in its `scopes`.
 
 ## Licence
 
