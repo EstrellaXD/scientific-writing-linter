@@ -57,7 +57,10 @@ median = [19, 22]
 over_40 = [0.03, 0.14]
 
 [legend]
-known_abbreviations = ["MS", "LC", "MB", "GB", "TB", "DNA", "RNA", "CPU", "RAM", "ATP", "II", "III", "MS1", "MS2"]
+known_abbreviations = ["MS", "LC", "MB", "GB", "TB", "DNA", "RNA", "CPU", "RAM", "ATP", "II", "III", "MS1", "MS2", "PCR", "NMR", "UV", "HPLC", "ELISA", "ANOVA", "PBS", "SDS", "DMSO", "IDs?", "USA", "US", "UK", "EU", "GPU", "JSON", "CSV", "PDF", "ZIP", "URL", "API", "SQL", "HTML"]
+
+[table]
+sequence_source = "tables follow the rule of the figures (Nature formatting guide: figures are cited in sequence); 2 of 5 published papers cite Supplementary Tables out of sequence, so these are not checked"
 
 [vocabulary]
 accepted = []
@@ -132,6 +135,10 @@ source = "a word between the two ratios gives a note only when fewer than 5% of 
 [limit.legend_title_words]
 value = 22
 source = "longest of 44 published main-figure legend titles: 22 words; 42 have 16 or fewer"
+
+[limit.italic_share]
+value = 0.75
+source = "limit set on 2026-12-10: a symbol that names a gene (italic) and its protein (roman) in about equal parts is not reported"
 
 [[spelling]]
 names = ["British", "American"]
@@ -453,6 +460,30 @@ scopes = ["prose", "legend", "canvas"]
 severity = "warn"
 message = 'write 10⁵ or 1 × 10⁵: "1e5" is code notation'
 source = "1e5 is code notation: journals print powers of ten"
+
+[[term]]
+id = "unit-symbol"
+pattern = '(?<![\w.])\d[\d.,]*\s?(?:secs?|hrs?|mins|msec|u[LlMgm]|mgs|mls|gms?|Kg|KDa|kda)\b'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'unit symbol: s, h, min, ms, µl, µM, µg, µm, mg, ml, g, kg, kDa'
+source = "BIPM, The International System of Units, 9th edition, 5.2: unit symbols have no plural and no abbreviation such as sec; the prefix micro is µ"
+
+[[term]]
+id = "leading-zero"
+pattern = '(?<![\w.,)\]*])\.\d+\b(?!\.\d)'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'a zero before the decimal point: 0.05'
+source = "BIPM, The International System of Units, 9th edition, 5.4.4: a number between +1 and −1 has a zero before the decimal marker"
+
+[[term]]
+id = "p-zero"
+pattern = '\*?\b[Pp]\*? ?= ?0?\.0+(?!\d)'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'a *P* value is not zero: write *P* < 0.001 or the value in powers of ten'
+source = "a P value of 0.000 is a rounded value: the test gives a positive number"
 
 [[term]]
 id = "percent-space"

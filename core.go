@@ -34,7 +34,7 @@ var (
 
 var (
 	mergedByID = []string{"term", "phrases"}
-	appended   = []string{"known_abbreviations", "accepted", "spelling", "disable"}
+	appended   = []string{"known_abbreviations", "accepted", "spelling", "synonyms", "disable"}
 )
 
 func mustCompileWith(expression string, options regexp2.RegexOptions) *pattern {

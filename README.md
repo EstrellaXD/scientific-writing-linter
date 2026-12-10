@@ -57,8 +57,11 @@ examples/draft.md:7: warn [ai-false-contrast] contrast with a claim that nobody 
 | Wording | wordy phrases, nominalisations, empty openers, complex words, redundant pairs, intensifiers, promotional words, expletive openers, stacked hedges, vague modifiers |
 | Precision of claims | vague words (`vague-*`, `bare-this`), judgements without a number, author beliefs, priority claims, categorical claims, a problem out of proportion to the result, an unposed gap, own work that starts inside a paragraph of the Introduction, "significant" without a statistic, qualified significance ("trend toward", "marginally significant") |
 | Register | informal words, direct questions, informal connectors, two-word negatives, "over" for "more than", "less" for "fewer" |
-| Typography | en dash in numeric ranges, units, thousands, percent sign, statistic symbols, code notation of powers of ten, one spelling (British or American, -ise or -ize) |
-| Structure | lists in the body, one-paragraph abstract without citations, the order of the abstract (field, problem, "here we show", meaning; profile `nature`), word limits, figure callouts in sequence, callouts against the legends |
+| Typography | en dash in numeric ranges, a space between number and unit, unit symbols of the SI (`unit-symbol`), a zero before the decimal point, thousands, percent sign, statistic symbols, code notation of powers of ten, a value and its spread with the same decimal places (`uncertainty-digits`) |
+| Consistency | one spelling (British or American, -ise or -ize), one form of a word (`term-variant`: LC–MS and LCMS, NetID and NetId), one name of each family of `[[synonyms]]` (`term-consistency`), a term that is italic in most places and roman in the others, such as a gene symbol (`italic-consistency`) |
+| Abbreviations | an abbreviation that is used before its definition (`abbreviation-first-use`) or has none (`abbreviation-undefined`, a note), the long form after the definition (`abbreviation-expanded`, a note). The abstract stands alone; the other parts are read in their order |
+| Statistics in the text | a *P* value in a paragraph that names no test or no *n* and cites no figure or table (`p-value-report`), *P* = 0.000, a threshold in place of the exact *P* value and a lower-case *p* (profile `nature`) |
+| Structure | lists in the body, one-paragraph abstract without citations, the order of the abstract (field, problem, "here we show", meaning; profile `nature`), word limits, figure callouts in sequence, callouts against the legends, tables (cited in sequence and without a gap, each table with a caption cited, each cited table with a caption) |
 | Legends | length, title, sentence length, panel order, undefined abbreviations, abbreviations with two definitions, statistics (named test, sidedness, exact *n* and *P*, error bars) |
 | Language-model text | stock phrases and constructions (`ai-*`), chatbot residue (assistant phrases, citation tokens, tracking links, template placeholders), words in excess use since 2023 (`llm-vocabulary`), transition adverbs as sentence openers, em dashes |
 | Field vocabulary | words that no paper of your field dictionary uses (`field-vocabulary`), words that few papers use (`rare-word`) |
@@ -77,10 +80,11 @@ The rules are TOML tables in three layers. A later layer adds entries, or replac
 3. `swlint.toml`: the rules of your manuscript, read at each run.
 
 A limit that no layer defines is not checked. A new word rule, phrase pair, limit or accepted word needs no code: add it to
-`swlint.toml`. `swlint_version` names the oldest version of the command that the file works with.
+`swlint.toml`. `disable` turns off a rule by its name. `swlint_version` names the oldest version of the command that the
+file works with.
 
 ```toml
-swlint_version = "0.3.0"
+swlint_version = "0.4.0"
 profiles = ["nature"]
 disable = ["em-dash", "respectively"]
 
@@ -126,7 +130,15 @@ severity = "warn"
 scopes = ["prose"]
 source = "lab style sheet"
 pairs = [["spiked in", "added"]]
+
+[[synonyms]]
+forms = ['\bmethylmalonate\b', '\bmethylmalonic acid\b']
+source = "one name for each compound"
 ```
+
+`[legend] known_abbreviations` names the abbreviations that need no definition, in the text and in the legends. Each entry of
+`[[synonyms]]` is a family of patterns for one thing: the text keeps the name with the most uses. A table caption is a line
+that starts with `**Table 1 |`, `**Extended Data Table 1 |` or `**Supplementary Table 1 |`, in a part or a legend file.
 
 A term has a regular expression (`pattern`), the scopes that it reads (`prose`, `legend`, `file` for the complete file with
 comments), a severity (`error`, `warn`, `info`), a message and a source. Optional keys: `also` (a second pattern that the

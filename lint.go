@@ -14,7 +14,7 @@ import (
 )
 
 // Version is the version of the linter. swlint.toml may name the version it needs (swlint_version).
-const Version = "0.3.0"
+const Version = "0.4.0"
 
 // Scopes are the groups of checks: the text of the parts and the figure legends.
 var Scopes = []string{"prose", "legend"}
@@ -63,6 +63,9 @@ func (p *Project) Collect(scopes, names []string, extra *Extra) (found []Finding
 	var read []Text
 	if slices.Contains(scopes, "prose") {
 		found = append(found, p.proseFindings(parts, known)...)
+		found = append(found, p.statisticFindings(parts)...)
+		found = append(found, p.abbreviationFindings(parts)...)
+		found = append(found, p.tableFindings(parts)...)
 		for _, file := range parts {
 			for _, part := range p.paragraphs(file) {
 				read = append(read, Text{file, part.line, string(part.text)})
@@ -79,6 +82,7 @@ func (p *Project) Collect(scopes, names []string, extra *Extra) (found []Finding
 			found = append(found, definitions(legends)...)
 		}
 	}
+	found = append(found, italicFindings(p.Rules, read)...)
 	if extra != nil {
 		found = append(found, extra.Findings...)
 		read = append(read, extra.Texts...)
@@ -94,9 +98,13 @@ func (p *Project) Collect(scopes, names []string, extra *Extra) (found []Finding
 		}
 	}
 	found = append(found, spellingFindings(p.Rules, read)...)
+	found = append(found, variantFindings(read)...)
+	found = append(found, synonymFindings(p.Rules, read)...)
+	found = append(found, uncertaintyFindings(read)...)
 	found = append(found, p.vocabularyFindings(mainText)...)
 	found = append(found, p.llmFindings(read)...)
-	return found, nil
+	disabled := texts(p.Rules.Table["disable"])
+	return slices.DeleteFunc(found, func(f Finding) bool { return slices.Contains(disabled, f.Rule) }), nil
 }
 
 // Select keeps the findings whose rule matches one of the patterns, for example "ai-*".

@@ -119,11 +119,11 @@ source = "Nature formatting guide: footnotes are not supported"
 
 [[term]]
 id = "unit-space"
-pattern = '(?<![\w.])\d+(\.\d+)?(ppm|mM|µM|nM|mg|µg|ml|µl|min|Da|kDa|GB|MB|TB|µm|mm)\b'
+pattern = '(?<![\w.])\d+(\.\d+)?(ppm|pM|nM|[µμ]M|mM|pg|ng|[µμ]g|mg|kg|nl|[µμ]l|ml|nL|[µμ]L|mL|pmol|nmol|[µμ]mol|mmol|mol|ms|min|Da|kDa|bp|kb|GB|MB|TB|nm|[µμ]m|mm|cm|Hz|kHz|MHz|mV|kV|eV|keV|rpm|°C)\b'
 scopes = ["prose", "legend"]
 severity = "warn"
 message = 'one space between number and unit'
-source = "Nature formatting guide: a single space between the number and the unit"
+source = "Nature formatting guide: a single space between the number and the unit; usage of 5 published papers: 362 with a space, 0 without"
 
 [[term]]
 id = "thousands-comma"
@@ -180,6 +180,23 @@ scopes = ["legend"]
 severity = "warn"
 message = 'give the exact *P* value'
 source = "Nature statistics checklist: exact values for both significant and non-significant P values"
+
+[[term]]
+id = "p-exact"
+pattern = '\*P\* [<≤] ?0?\.(?!0{2,})\d'
+unless = '(?i)\bconsidered\b|\bthresholds?\b|\bcut-?offs?\b|significance level'
+scopes = ["prose"]
+severity = "warn"
+message = 'give the exact *P* value; "<" only below 0.001'
+source = "Nature statistics checklist: exact values for both significant and non-significant P values"
+
+[[term]]
+id = "p-lowercase"
+pattern = '(?<![*\w])\*p\* ?[=<>≤] ?0?\.\d'
+scopes = ["prose", "legend"]
+severity = "error"
+message = 'capital italic *P* for a P value'
+source = "Nature statistics rules; usage of 5 published papers: 13 P values, all with a capital *P*"
 
 [[term]]
 id = "legend-symbol-glyph"
