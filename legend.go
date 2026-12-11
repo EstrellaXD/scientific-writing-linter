@@ -72,10 +72,19 @@ func (p *Project) legends() []*Legend {
 			}
 		}
 		sort.Strings(sorted)
-		name := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
-		out = append(out, &Legend{name, title.group(source, 1), count, path, start + 1, string(source), sorted, source, letters})
+		out = append(out, &Legend{LegendName(path), title.group(source, 1), count, path, start + 1, string(source), sorted, source, letters})
 	}
 	return out
+}
+
+// LegendName is the name that selects a legend file on the command line: the file name without its extension, or the
+// name of its folder when the file is legend.md.
+func LegendName(path string) string {
+	name := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
+	if name == "legend" {
+		return filepath.Base(filepath.Dir(path))
+	}
+	return name
 }
 
 func calloutFindings(source []rune, path string, line int, known *figures) []Finding {
