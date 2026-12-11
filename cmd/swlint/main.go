@@ -190,7 +190,7 @@ func project(args options, names []string) (*swlint.Project, []string, error) {
 		}
 	}
 	for _, file := range found.LegendFiles {
-		known[strings.TrimSuffix(filepath.Base(file), filepath.Ext(file))] = true
+		known[swlint.LegendName(file)] = true
 	}
 	if unknown := slices.DeleteFunc(slices.Clone(names), func(n string) bool { return known[n] }); len(unknown) > 0 {
 		choices := make([]string, 0, len(known))

@@ -158,6 +158,8 @@ the run with an error.
 - `[X]`, `[... TBD ...]` and `*( ... )*` are open placeholders. They give a note and are left out of the other checks.
 - A legend is the first block of a legend file that starts with `**Fig. 1 | Title.**` (or `**Extended Data Fig. 1 |`,
   `**Supplementary Fig. 1 |`) and ends at a blank line. Panel entries are bold letters: `**a**, Text.`
+- The name of a legend is its file name without the extension (`fig2.md` is `fig2`). A file `legend.md` takes the name of
+  its folder (`figures/fig2/legend.md` is `fig2`).
 
 ## Field vocabulary
 
