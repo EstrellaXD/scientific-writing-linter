@@ -1,0 +1,51 @@
+# Figures of the LEAF manuscript (Morscher lab). The profile holds the house style of the figures: one font, one
+# black, the LEAF greens and the pathway rules. Name it after nature: profiles = ["nature", "leaf"].
+
+[canvas]
+pages = "hero-figures/*_hero_*.pdf"
+number_sources = ["benchmark/B5-Performance-Facts.md", "benchmark/B6-Claims-Ledger.md"]
+pathway = true
+
+[limit.figure_fonts]
+value = ["Helvetica"]
+source = "lint/leaf-hero.md: all figure text in Helvetica"
+
+[limit.figure_ink]
+value = "#141414"
+source = "EP 2026-10-06 and 2026-10-13: the figure black is #141414, never #000000"
+
+[limit.figure_palette]
+value = ["#141414", "#4F9A6F", "#86CE91", "#A9DFAE", "#2F6B4A", "#9aa3ad", "#5E6E86", "#5385BD", "#8781BD", "#B98B5E"]
+source = "figures/hero_style.py: ink, LEAF greens, REF, dataset badges; every grey is allowed"
+
+[limit.figure_palette_tolerance]
+value = 6
+source = "largest channel difference, of 255, that still counts as the palette colour"
+
+[limit.bold_label_words]
+value = ["LEAF"]
+source = "EP 2026-10-15: bold inside panels only for LEAF labels"
+
+[limit.bold_label_colours]
+value = ["#4F9A6F", "#86CE91", "#A9DFAE", "#2F6B4A"]
+source = "figures/hero_style.py: the LEAF greens"
+
+[limit.text_min_pt]
+value = 5
+source = "lint/leaf-hero.md: no text below 5 pt"
+
+[limit.label_pt]
+value = 6
+source = "EP 2026-10-21: text at least 6 pt, only tick labels may be 5 pt"
+
+[limit.panel_title_pt]
+value = 7
+source = "figures/hero_style.py: panel titles 7 pt"
+
+[limit.letter_pt]
+value = 8
+source = "EP 2026-10-12: panel letters 8 pt"
+
+[limit.hero_page_missing_words]
+value = 0.01
+source = "manuscript CLAUDE.md: the published page carries the legend of the .md; build it again after a legend edit"

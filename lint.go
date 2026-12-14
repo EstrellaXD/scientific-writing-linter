@@ -14,10 +14,10 @@ import (
 )
 
 // Version is the version of the linter. swlint.toml may name the version it needs (swlint_version).
-const Version = "0.4.0"
+const Version = "0.4.1"
 
 // Scopes are the groups of checks: the text of the parts and the figure legends.
-var Scopes = []string{"prose", "legend"}
+var Scopes = []string{"prose", "legend", "canvas"}
 
 // Slop are the rules that mark text from a language model.
 var Slop = []string{"ai-*", "llm-vocabulary", "transition-openers", "em-dash"}
@@ -74,6 +74,8 @@ func (p *Project) Collect(scopes, names []string, extra *Extra) (found []Finding
 	}
 	if slices.Contains(scopes, "legend") {
 		found = append(found, p.legendFindings(selected, known)...)
+		found = append(found, p.repeatedDefinitions(selected)...)
+		found = append(found, p.captionFindings(selected)...)
 		for _, x := range selected {
 			read = append(read, Text{x.Path, x.Line, x.Text})
 		}
@@ -83,6 +85,11 @@ func (p *Project) Collect(scopes, names []string, extra *Extra) (found []Finding
 		}
 	}
 	found = append(found, italicFindings(p.Rules, read)...)
+	if slices.Contains(scopes, "canvas") {
+		drawn, lines := p.canvasFindings(selected)
+		found = append(found, drawn...)
+		read = append(read, lines...)
+	}
 	if extra != nil {
 		found = append(found, extra.Findings...)
 		read = append(read, extra.Texts...)

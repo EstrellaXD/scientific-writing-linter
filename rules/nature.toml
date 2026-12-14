@@ -53,6 +53,26 @@ source = "Nature initial submission: figure legends of <250 words each; formatti
 value = 380
 source = "longest of 44 published main-figure legends: 380 words; Nature formatting guide: fewer than 300"
 
+[limit.figure_width_mm]
+value = 183
+source = "Nature final-submission guide: 89 mm single column, 183 mm double column"
+
+[limit.figure_height_mm]
+value = 247
+source = "Nature final-submission guide: the full depth of a Nature page is 247 mm"
+
+[limit.text_max_pt]
+value = 7
+source = "Nature final-submission guide: maximum text size 7 pt"
+
+[limit.stroke_min_pt]
+value = 0.25
+source = "Nature final-submission guide: lines between 0.25 and 1 pt"
+
+[limit.raster_dpi]
+value = 300
+source = "Nature final-submission guide: photographs at a minimum of 300 dpi"
+
 [[term]]
 id = "statistic-italic"
 pattern = '(?<![*\w])[nPqr] [=<>≤≥] ?[\d−-]'
@@ -197,6 +217,14 @@ scopes = ["prose", "legend"]
 severity = "error"
 message = 'capital italic *P* for a P value'
 source = "Nature statistics rules; usage of 5 published papers: 13 P values, all with a capital *P*"
+
+[[term]]
+id = "latin-roman"
+pattern = '[*_](in vivo|in vitro|ex vivo|in situ|in silico|de novo|et al\.?)[*_]|\b(in|ex|de) [*_](vivo|vitro|situ|silico|novo)[*_]'
+scopes = ["prose", "legend"]
+severity = "warn"
+message = 'roman, not italic: in vivo, in vitro, ex vivo, in situ, in silico, de novo, et al.'
+source = "usage of published Nature Portfolio articles (PDF fonts, measured 2026-12-10): in vivo 10 of 10, ex vivo 9 of 9, in situ 19 of 19, in silico 4 of 4, de novo 21 of 22 and et al. 427 of 430 occurrences in roman"
 
 [[term]]
 id = "legend-symbol-glyph"

@@ -32,12 +32,13 @@ swlint draft.md --json                  # the findings as one JSON object, each 
 ```
 
 With a `swlint.toml` in the manuscript folder (or a folder above the working directory), run `swlint` with no argument.
-A scope (`prose`, `legend`) limits the checks. A part or a legend name limits the files.
+A scope (`prose`, `legend`, `canvas`) limits the checks. A part or a legend name limits the files.
 
 ```sh
 swlint                      # all parts and legends
 swlint prose results.md     # one scope, one part
 swlint legend fig2          # one legend
+swlint canvas fig2          # the figure file of one legend
 ```
 
 The output has one line for each finding (`examples/draft.md`, expected output in `examples/expected.txt`), a count for each rule, and a table of the sentence lengths of each part against
@@ -59,7 +60,7 @@ examples/draft.md:7: warn [ai-false-contrast] contrast with a claim that nobody 
 | Register | informal words, direct questions, informal connectors, two-word negatives, "over" for "more than", "less" for "fewer" |
 | Typography | en dash in numeric ranges, a space between number and unit, unit symbols of the SI (`unit-symbol`), a zero before the decimal point, thousands, percent sign, statistic symbols, code notation of powers of ten, a value and its spread with the same decimal places (`uncertainty-digits`) |
 | Consistency | one spelling (British or American, -ise or -ize), one form of a word (`term-variant`: LC–MS and LCMS, NetID and NetId), one name of each family of `[[synonyms]]` (`term-consistency`), a term that is italic in most places and roman in the others, such as a gene symbol (`italic-consistency`) |
-| Abbreviations | an abbreviation that is used before its definition (`abbreviation-first-use`) or has none (`abbreviation-undefined`, a note), the long form after the definition (`abbreviation-expanded`, a note). The abstract stands alone; the other parts are read in their order |
+| Abbreviations | an abbreviation that is used before its definition (`abbreviation-first-use`) or has none (`abbreviation-undefined`, a note), the long form after the definition (`abbreviation-expanded`, a note), a second definition in the text or in one legend (`duplicate-abbreviation`). The abstract stands alone; the other parts are read in their order |
 | Statistics in the text | a *P* value in a paragraph that names no test or no *n* and cites no figure or table (`p-value-report`), *P* = 0.000, a threshold in place of the exact *P* value and a lower-case *p* (profile `nature`) |
 | Structure | lists in the body, one-paragraph abstract without citations, the order of the abstract (field, problem, "here we show", meaning; profile `nature`), word limits, figure callouts in sequence, callouts against the legends, tables (cited in sequence and without a gap, each table with a caption cited, each cited table with a caption) |
 | Legends | length, title, sentence length, panel order, undefined abbreviations, abbreviations with two definitions, statistics (named test, sidedness, exact *n* and *P*, error bars) |
@@ -70,6 +71,31 @@ examples/draft.md:7: warn [ai-false-contrast] contrast with a claim that nobody 
 for each style word, the frequency in the PubMed abstracts of 2024 divided by the frequency projected from 2021 and 2022.
 A word at 3 times its expected frequency gives a warning.
 
+### Figure files
+
+The scope `canvas` reads the figure file of each legend: `figure.pdf` in the folder of the legend file. The command reads
+the PDF itself: the text with its font, size, colour and place, the drawn paths and the bitmaps. It needs no other program.
+A folder without `figure.pdf` is not checked.
+
+| Group | Rules |
+|---|---|
+| Page | width and height against the journal (`figure-width`, `page-height`) |
+| Text | no text layer (`canvas-no-text`), Type 3 fonts (`font-type3`), the font family (`font-family`), sizes (`text-size`), black and grey text (`text-colour`), bold labels (`bold-label`), *m/z* in italics (`mz-italic`), MS levels without a superscript (`ms-level`), text outside the page (`text-clipped`), labels that overlap (`text-overlap`), a sentence on the figure (`canvas-sentence`), and the word rules that name the scope `canvas` |
+| Panels | the panel letters against the legend (`panel-letters`), their size (`letter-size`) and their baselines (`letters-aligned`), a panel title that is a sentence (`panel-title`) |
+| Marks | strokes below the minimum width (`stroke-min`), marks in pure black (`stroke-black`), colours that are not in the palette (`off-palette`), axes of one row or column that are not on one line (`axis-aligned`), bitmaps and their resolution (`raster-image`, `raster-dpi`) |
+| Pathway drawings | an arrow across a membrane without a transporter label (`pathway-transport`), an enzyme label on a membrane (`pathway-membrane-enzyme`), an acyl-CoA that crosses a membrane directly (`pathway-impermeant-cross`), an unknown step without a dashed line (`pathway-unknown-style`); on with `[canvas] pathway = true` |
+
+The scope `legend` also compares each legend with its figure. `hero-page-stale` finds a published page (`[canvas] pages`, a
+glob of PDF files that show a figure with its legend) that holds an older legend. `legend-number` finds a number that is only
+in the legend: not on the figure, in the manuscript text, in a file of `[canvas] number_sources` or in the notes of the
+legend file.
+
+The values of a house style are limits, so a rule without its limit does not fire: `figure_fonts`, `figure_ink`,
+`figure_palette`, `figure_palette_tolerance`, `bold_label_words`, `bold_label_colours`, `text_min_pt`, `label_pt`,
+`text_max_pt`, `panel_title_pt`, `letter_pt`, `stroke_min_pt`, `raster_dpi`. `[canvas] comparators` names the labels that
+may be grey, `[[canvas.font_exception]]` allows a second font in one figure (`figure` is the name of its folder), and
+`[canvas] sentence_abbreviations` lists the endings that do not close a sentence.
+
 ## Rules and their layers
 
 The rules are TOML tables in three layers. A later layer adds entries, or replaces the entry with the same `id` or name.
@@ -77,6 +103,8 @@ The rules are TOML tables in three layers. A later layer adds entries, or replac
 1. `rules/base.toml`: rules for scientific prose in general. Always active. The command holds this file and the profiles.
 2. A profile. `rules/nature.toml` holds the formatting guide of the Nature journals, the Nature statistics checklist and the
    Article limits of Nature Biotechnology. Select it with `profiles = ["nature"]` or `--profile nature`.
+   `rules/leaf.toml` holds the figure style of the LEAF manuscript (one font, one black, the palette, the pathway rules);
+   name it after the journal: `profiles = ["nature", "leaf"]`.
 3. `swlint.toml`: the rules of your manuscript, read at each run.
 
 A limit that no layer defines is not checked. A new word rule, phrase pair, limit or accepted word needs no code: add it to
@@ -194,8 +222,7 @@ project, err := swlint.Load("manuscript/swlint.toml")
 findings, err := project.Collect([]string{"prose"}, []string{"results.md"}, nil)
 ```
 
-A program in another language runs the command. Three interfaces serve checks that the linter does not hold, for example
-of the text of figure files:
+A program in another language runs the command. Three interfaces serve checks that the linter does not hold:
 
 ```sh
 swlint export                      # JSON: the parts with their paragraphs, the legends and the merged rule table

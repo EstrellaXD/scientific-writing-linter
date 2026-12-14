@@ -18,13 +18,14 @@ const usage = `Linter of scientific manuscripts in Markdown: prose, figure legen
     swlint                                  # everything that swlint.toml names
     swlint prose results.md                 # one scope, one part
     swlint legend fig2                      # one legend
+    swlint canvas fig2                      # the figure file of one legend
     swlint --slop                           # only the marks of language-model text
     swlint --json                           # the findings as one JSON object, for other programs
     swlint draft.md --profile nature        # without swlint.toml: each file is one part
     swlint export                           # the parts, legends and rules as JSON, for the checks of other programs
     swlint terms SCOPE                      # the word rules of a scope on the texts of standard input (JSON)
 
-A scope (prose, legend) limits the checks; a part or a legend name limits the files. Rules, limits and their sources:
+A scope (prose, legend, canvas) limits the checks; a part or a legend name limits the files. Rules, limits and their sources:
 rules/base.toml, the profiles and swlint.toml. Exit status 1 when an error is found.
 
     --errors              show errors only
@@ -32,7 +33,7 @@ rules/base.toml, the profiles and swlint.toml. Exit status 1 when an error is fo
     --slop                keep only the marks of language-model text
     --json                print the findings as one JSON object, each with its matched text
     --config PATH         path of swlint.toml; default: this folder or the nearest one above it
-    --profile NAME        rule profile for files without swlint.toml: nature
+    --profile NAME        rule profile for files without swlint.toml: nature, leaf
     --extra FILE          findings and texts of other checks (JSON: scopes, findings, texts), joined to the report
     --version             print the version
 `

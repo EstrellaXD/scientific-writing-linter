@@ -11,8 +11,9 @@ import (
 const minPapers = 2
 
 var (
-	letters  = mustCompile(`[A-Za-z]+`)
+	letters  = mustCompile(`[\p{L}\p{M}]+`)
 	italic   = mustCompile(`(?<!\*)\*[^*\n]+\*(?!\*)`)
+	authors  = mustCompile(`\([^()]*\b(?:19|20)\d\d[a-z]?\)`)
 	compound = mustCompile(`(yl|ate|ine|ol|one|ose|ase|ide|ene|ane|ium|oic|oyl|amide|aldehyde|ic)s?$`)
 	endings  = [][2]string{{"ies", "y"}, {"es", ""}, {"s", ""}, {"ed", ""}, {"ed", "e"}, {"d", ""}, {"ing", ""}, {"ing", "e"},
 		{"ly", ""}, {"ally", "al"}, {"er", ""}, {"er", "e"}, {"est", ""}, {"ise", "ize"}, {"ised", "ized"}, {"ising", "izing"},
@@ -119,7 +120,7 @@ func (p *Project) vocabularyFindings(read []Text) []Finding {
 	seen := seenWords{by: map[[2]string]*seenWord{}}
 	for _, t := range read {
 		original := []rune(t.Text)
-		source := blank(italic, original)
+		source := blank(authors, blank(italic, original))
 		for _, m := range letters.all(source) {
 			token := m.text(source)
 			variants := forms(token)

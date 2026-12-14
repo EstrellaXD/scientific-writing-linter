@@ -163,6 +163,18 @@ func (p *Project) abbreviationFindings(files []string) []Finding {
 				out = append(out, Finding{first.file, first.line, "warn", "abbreviation-first-use", fmt.Sprintf("%s is used before its "+
 					"definition (%s:%d): define it at the first use", short, definition.file, definition.line), first.excerpt, first.source})
 			}
+			var original *shortUse
+			for i, u := range uses[short] {
+				switch {
+				case !u.defined || u.long == "" || strings.Contains(u.long, short):
+				case original == nil:
+					original = &uses[short][i]
+				case slices.Contains(files, u.file):
+					out = append(out, Finding{u.file, u.line, "error", "duplicate-abbreviation", fmt.Sprintf("%s is defined again "+
+						"(first definition: %s:%d): define an abbreviation one time, at its first use", short, original.file, original.line),
+						u.excerpt, u.source})
+				}
+			}
 			if at < 0 || uses[short][at].long == "" {
 				continue
 			}

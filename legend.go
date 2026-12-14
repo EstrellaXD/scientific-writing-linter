@@ -208,6 +208,43 @@ func definitions(legends []*Legend) []Finding {
 	return out
 }
 
+// repeatedDefinitions finds an abbreviation that one legend defines more than one time: in the text as "long form (AB)"
+// and in the list at its end as "AB, long form".
+func (p *Project) repeatedDefinitions(legends []*Legend) []Finding {
+	known := p.knownShort()
+	var out []Finding
+	for _, legend := range legends {
+		var order []string
+		forms := map[string][]string{}
+		add := func(short, form string) {
+			if known.has([]rune(short)) {
+				return
+			}
+			if forms[short] == nil {
+				order = append(order, short)
+			}
+			forms[short] = append(forms[short], form)
+		}
+		for _, m := range abbreviation.all(legend.text) {
+			short := m.group(legend.text, 1)
+			if defined, long := defines(legend.text, m, short); defined && long != "" {
+				add(short, "in the text")
+			}
+		}
+		for _, m := range definition.all(legend.text) {
+			add(m.group(legend.text, 1), "in the list")
+		}
+		for _, short := range order {
+			if len(forms[short]) > 1 {
+				out = append(out, Finding{legend.Path, legend.Line, "warn", "duplicate-abbreviation", fmt.Sprintf("%s is defined %d "+
+					"times in this legend (%s): define an abbreviation one time in a legend", short, len(forms[short]),
+					strings.Join(forms[short], ", ")), "", short})
+			}
+		}
+	}
+	return out
+}
+
 func (p *Project) legendFindings(legends []*Legend, known *figures) []Finding {
 	rules := p.Rules
 	warnWords, warnSource := rules.Limit("legend_words_initial")
