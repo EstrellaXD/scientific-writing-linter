@@ -140,6 +140,18 @@ source = "longest of 44 published main-figure legend titles: 22 words; 42 have 1
 value = 0.75
 source = "limit set on 2026-12-10: a symbol that names a gene (italic) and its protein (roman) in about equal parts is not reported"
 
+[limit.raster_min_px]
+value = 200
+source = "a bitmap with fewer pixels on one side is read as a data matrix, not as a picture"
+
+[limit.axis_align_tolerance_mm]
+value = 0.1
+source = "two axes closer than this are on one line"
+
+[limit.axis_align_window_mm]
+value = 5
+source = "two axes further apart than this are a layout choice, not a missed alignment"
+
 [[spelling]]
 names = ["British", "American"]
 source = "one spelling for the whole text (Huber group writing tips: pick one and stick with it); Nature uses Oxford spelling, Nature Biotechnology and Nature Methods American"
